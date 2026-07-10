@@ -16,5 +16,5 @@ Thumbs.db
 *.suo
 *.njsproj
 
-# fichiers
+# Ignorer les fichiers d'environnement
 .venv/
