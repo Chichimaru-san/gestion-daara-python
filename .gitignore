@@ -1,0 +1,20 @@
+# Ignorer les dépendances
+node_modules/
+bower_components/
+
+# Ignorer les fichiers de build
+build/
+dist/
+
+# Ignorer les fichiers spécifiques à l'OS
+.DS_Store
+Thumbs.db
+
+# Ignorer les fichiers de configuration de l'IDE
+.vscode/
+.idea/
+*.suo
+*.njsproj
+
+# fichiers
+.venv/

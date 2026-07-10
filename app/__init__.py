@@ -1,0 +1,11 @@
+from flask import Flask
+from app.extension import db, migrate
+from config import config
+
+def create_app(nom_config="dev"):
+    app = Flask(__name__)
+    
+    app.config.from_object(config.get(nom_config, config['development']))
+    
+    db.init_app(app)
+    migrate.init_app(app,db)
