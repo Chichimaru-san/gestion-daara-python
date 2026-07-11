@@ -1,0 +1,16 @@
+<tr class="table-row">
+    <td>{{ talibe.matricule}}</td>
+    <td>{{ talibe.prenom}}</td>
+    <td>{{ talibe.nom }}</td>
+    <td>{{ talibe.date_naissance }}</td>
+    <td>{{ talibe.nom_tuteur }}</td>
+    <td>{{ talibe.telephone_tuteur }}</td>
+    <td><span class="badge-classe">{{ talibe.code_classe }}</span></td>
+    <td>
+        <!-- TODO: ajouter les url vers supp et edit avec les matricules des talibes -->
+        <div class="actions-cell">
+            <a href="#" class="action-btn edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
+            <a href="#" class="action-btn delete" title="Supprimer"><i class="fa-regular fa-trash-can"></i></a>
+        </div>
+    </td>
+</tr>

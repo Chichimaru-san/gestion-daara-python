@@ -4,5 +4,10 @@ from flask import Blueprint, render_template
 bp_main = Blueprint('main', __name__)
 
 @bp_main.route('/')
-def hello():
+def dashboard():
     return render_template('dashboard.html')
+
+@bp_main.route('/list')
+def list():
+    return render_template("talibes/formulaire.html")
+

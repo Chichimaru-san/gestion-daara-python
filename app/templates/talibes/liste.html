@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/talibe.css') }}">
+{% endblock %}
+
+{% block title %}Liste des Talibes{% endblock %}
+{% block heading %}Talibes{% endblock %}
+
+{% block content %}
+<section class="glass-card">
+    
+    <!-- action bar -->
+    <div class="action-bar">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Rechercher un talibé (nom)...">
+        </div>
+        <button class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Nouveau Talibe
+        </button>
+    </div>
+
+    <!-- liste -->
+    <div class="table-container">
+        <table class="modern-table">
+            <thead>
+                <tr>
+                    <th>Matricule</th>
+                    <th>Prénom</th>
+                    <th>Nom</th>
+                    <th>Date de Naissance</th>
+                    <th>Nom du Tuteur</th>
+                    <th>Téléphone Tuteur</th>
+                    <th>Classe</th>
+                    <th style="width: 100px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for t in talibes %}
+                {% include 'talibes/_carte_talibe.html %}
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
