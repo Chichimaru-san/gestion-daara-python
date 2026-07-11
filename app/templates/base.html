@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daara - {% block title %} {% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{  url_for('static', filename='style.css') }}">
+    
+</head>
+
+<body>
+
+    <!-- sidebar -->
+    <nav class="sidebar">
+        <div class="brand">
+            <div class="brand-logo"><i class="fa-solid fa-mosque"></i></div>
+            <div class="brand-info">
+                <h2>Daara HEJG</h2>
+            </div>
+        </div>
+
+        <!-- TODO: ajouter les liens de navigation -->
+        <ul class="menu-list">
+            <li><a href="#" class="menu-link active"><i class="fa-solid fa-table-columns"></i> Dashboard</a></li>
+            <li><a href="#" class="menu-link"><i class="fa-solid fa-users"></i> Talibes</a></li>
+            <li><a href="#" class="menu-link"><i class="fa-solid fa-kaaba"></i> Classes</a></li>
+            <li><a href="#" class="menu-link"><i class="fa-solid fa-graduation-cap"></i> Maîtres</a></li>
+            <li><a href="#" class="menu-link"><i class="fa-solid fa-book-open"></i> Progressions</a></li>
+            <div class="menu-divider"></div>
+        </ul>
+
+        <div class="sidebar-footer">
+            <strong>Daara hejg</strong><br>
+            Hashley, Eunice, Jean, Gessy
+        </div>
+    </nav>
+
+    <!-- main content -->
+    <main class="main-content">
+        <!-- topbar -->
+        <header class="topbar">
+            <div class="page-title">
+                <i class="fa-solid fa-bars menu-toggle"></i>
+                <span>{% block heading %}{% endblock %}</span>
+            </div>
+        </header>
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

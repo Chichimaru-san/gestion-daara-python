@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% block title %} Dashboard {% endblock %}
+
+{% block heading %} Dashboard {% endblock %}
+
+{% block content %}
+<!-- banniere accueil -->
+<section class="welcome-banner">
+    <div class="welcome-icon"><i class="fa-solid fa-star-and-crescent"></i></div>
+    <h1>Bienvenue sur <span>Daara hejg</span></h1>
+    <p>Gérez efficacement votre daara en toute simplicité.</p>
+</section>
+
+<!-- section kpi -->
+ 
+        <!-- KPI GRID -->
+         <!-- TODO: changer les donnees statics en donnees dynamique -->
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-left">
+                    <div class="kpi-icon-wrapper"><i class="fa-solid fa-user-group"></i></div>
+                    <div class="kpi-info">
+                        <p>Talibés</p>
+                        <h3>128</h3>
+                        <span>Total enregistré</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-left">
+                    <div class="kpi-icon-wrapper"><i class="fa-solid fa-school"></i></div>
+                    <div class="kpi-info">
+                        <p>Classes</p>
+                        <h3>8</h3> <!--nbre-->
+                        <span>Total enregistré</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-left">
+                    <div class="kpi-icon-wrapper"><i class="fa-solid fa-chalkboard-user"></i></div>
+                    <div class="kpi-info">
+                        <p>Maîtres</p>
+                        <h3>12</h3>
+                        <span>Total enregistré</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-left">
+                    <div class="kpi-icon-wrapper"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="kpi-info">
+                        <p>Progressions</p>
+                        <h3>420</h3>
+                        <span>Total enregistré</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- section actions rapides -->
+        <!-- TODO: ajouter les liens vers les forms respectifs -->
+                 <div class="section-header">
+            <div class="section-title"><i class="fa-solid fa-bolt"></i> Actions rapides</div>
+        </div>
+
+        <section class="actions-grid">
+            <a href="#" class="action-card">
+                <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
+                <span>Nouveau Talibé</span>
+            </a>
+            <a href="#" class="action-card">
+                <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
+                <span>Nouvelle Classe</span>
+            </a>
+            <a href="#" class="action-card">
+                <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
+                <span>Nouveau Maître</span>
+            </a>
+            <a href="#" class="action-card">
+                <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
+                <span>Nouvelle Progression</span>
+            </a>
+        </section>
+
+        <!-- section voir module -->
+        <!-- TODO: ajouter les liens vers les listes des modules respectifs -->
+                <div class="section-header">
+            <div class="section-title"><i class="fa-solid fa-book"></i> Voir</div>
+        </div>
+
+        <section class="modules-grid">
+            <div class="module-card">
+                <div class="module-top">
+                    <div class="kpi-icon-wrapper"><i class="fa-solid fa-user-group"></i></div>
+                    <div>
+                        <div class="module-title">Talibes</div>
+                        <div class="module-desc">Gérer les talibes enregistrés</div>
+                    </div>
+                </div>
+                <a href="#" class="module-arrow"><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="module-card">
+                <div class="module-top">
+                    <div class="kpi-icon-wrapper"><i class="fa-solid fa-school"></i></div>
+                    <div>
+                        <div class="module-title">Classes</div>
+                        <div class="module-desc">Gérer les classes</div>
+                    </div>
+                </div>
+                <a href="#" class="module-arrow"><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="module-card">
+                <div class="module-top">
+                    <div class="kpi-icon-wrapper"><i class="fa-solid fa-chalkboard-user"></i></div>
+                    <div>
+                        <div class="module-title">Maîtres</div>
+                        <div class="module-desc">Gérer les maîtres</div>
+                    </div>
+                </div>
+                <a href="#" class="module-arrow"><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="module-card">
+                <div class="module-top">
+                    <div class="kpi-icon-wrapper"><i class="fa-solid fa-chart-line"></i></div>
+                    <div>
+                        <div class="module-title">Progressions</div>
+                        <div class="module-desc">Suivre les progressions des talibés</div>
+                    </div>
+                </div>
+                <a href="#" class="module-arrow"><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </section>
+
+
+{% endblock %}

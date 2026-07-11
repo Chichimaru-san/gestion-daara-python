@@ -9,3 +9,7 @@ def create_app(nom_config="dev"):
     
     db.init_app(app)
     migrate.init_app(app,db)
+    
+    from app.views.main import bp_main
+    app.register_blueprint(bp_main)
+    return app
