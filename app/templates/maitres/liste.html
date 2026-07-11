@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des Maîtres{% endblock %}
+{% block heading %}Maîtres{% endblock %}
+
+{% block content %}
+<section class="glass-card">
+    
+    <!-- action bar -->
+    <div class="action-bar">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Rechercher un maître (nom, matricule)...">
+        </div>
+        <a href="#" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Nouveau Maître
+        </a>
+    </div>
+
+    <!-- liste -->
+    <div class="table-container">
+        <table class="modern-table">
+            <thead>
+                <tr>
+                    <th>Matricule</th>
+                    <th>Prénom</th>
+                    <th>Nom</th>
+                    <th>Téléphone</th>
+                    <th style="width: 100px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for m in maitres %}
+                {% include 'maitres/_carte_maitre.html' %}
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

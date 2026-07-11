@@ -1,0 +1,15 @@
+<tr class="table-row">
+    <td>#{{ p.id }}</td>
+    <td><span class="badge-classe">{{ p.talibe_matricule }}</span></td>
+    <td><strong>{{ p.sourate }}</strong></td>
+    <td>{{ p.nombre_versets }} verset(s)</td>
+    <td>{{ p.date_evaluation }}</td>
+    <td>{{ p.observations if p.observations else '-' }}</td>
+    <td>
+        <!-- TODO: ajouter les liens de traitement avec p.id -->
+        <div class="actions-cell">
+            <a href="#" class="action-btn edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
+            <a href="#" class="action-btn delete" title="Supprimer"><i class="fa-regular fa-trash-can"></i></a>
+        </div>
+    </td>
+</tr>

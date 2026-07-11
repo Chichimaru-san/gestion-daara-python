@@ -9,5 +9,5 @@ def dashboard():
 
 @bp_main.route('/module')
 def list():
-    return render_template("classes/formulaire.html")
+    return render_template("progressions/formulaire.html")
 
