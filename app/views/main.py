@@ -7,7 +7,7 @@ bp_main = Blueprint('main', __name__)
 def dashboard():
     return render_template('dashboard.html')
 
-@bp_main.route('/list')
+@bp_main.route('/module')
 def list():
-    return render_template("talibes/formulaire.html")
+    return render_template("classes/formulaire.html")
 

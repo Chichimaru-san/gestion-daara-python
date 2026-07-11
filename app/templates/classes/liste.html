@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des Classes{% endblock %}
+{% block heading %}Classes{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/liste.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="glass-card">
+    
+    <!-- action bar -->
+    <div class="action-bar">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Rechercher une classe (code, libellé)...">
+        </div>
+        <!-- TODO: Mettre ici l'url vers le formulaire de création -->
+        <a href="#" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Nouvelle Classe
+        </a>
+    </div>
+
+    <!-- liste -->
+    <div class="table-container">
+        <table class="modern-table">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Libellé</th>
+                    <th>Niveau</th>
+                    <th>Maître</th>
+                    <th style="width: 100px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for c in classes %}
+                {% include 'classes/_carte_classe.html' %}
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

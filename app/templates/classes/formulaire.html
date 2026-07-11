@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Formulaire Classe{% endblock %}
+{% block heading %}Nouvelle Classe{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/formulaire.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="glass-card">
+    <div class="form-header">
+        <h2>Informations de la Classe</h2>
+        <p>Veuillez renseigner les champs ci-dessous pour configurer la classe.</p>
+    </div>
+
+    <form action="" method="POST" class="modern-form">
+        <div class="form-grid">
+            <!-- Code Classe  -->
+            <div class="form-group">
+                <label for="code">Code de la Classe <span class="required">*</span></label>
+                <input type="text" id="code" name="code" placeholder="Ex: CLS-BAQ" required>
+            </div>
+
+            <!-- Libellé -->
+            <div class="form-group">
+                <label for="libelle">Libellé <span class="required">*</span></label>
+                <input type="text" id="libelle" name="libelle" placeholder="Ex: Al-Baqara" required>
+            </div>
+
+            <!-- Niveau -->
+            <div class="form-group">
+                <label for="niveau">Niveau <span class="required">*</span></label>
+                <input type="text" id="niveau" name="niveau" placeholder="Ex: Débutant, Avancé" required>
+            </div>
+
+            <!-- Maître Matricule  -->
+            <div class="form-group">
+                <label for="maitre_matricule">Maître Responsable <span class="required">*</span></label>
+                <select id="maitre_matricule" name="maitre_matricule" required>
+                    <option value="" disabled selected>Sélectionnez un maître enseignant</option>
+                    <!-- TODO: boucler dynamiquement sur les maîtres enregistrés en base -->
+                </select>
+            </div>
+        </div>
+
+        <!-- Boutons d'action -->
+        <!-- TODO: ajouter le lien de redirection pour le bouton annuler -->
+        <div class="form-actions">
+            <a href="#" class="btn btn-secondary">Annuler</a>
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+    </form>
+</section>
+{% endblock %}
