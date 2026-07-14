@@ -15,4 +15,4 @@ class Talibe(BaseModel):
 
    classe = db.relationship('Classe', back_populates='talibes')
 
-   progressions = db.relationship('Progression', back_populates='talibe', cascade="all, delete-orphan")
+   # progressions = db.relationship('Progression', back_populates='talibe', cascade="all, delete-orphan")

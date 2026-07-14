@@ -12,60 +12,82 @@
         <p>Veuillez renseigner les champs ci-dessous.</p>
     </div>
 
-    <form action="" method="POST" class="modern-form">
-        <div class="form-grid">
-            <!-- Matricule -->
-            <div class="form-group">
-                <label for="matricule">Matricule <span class="required">*</span></label>
-                <input type="text" id="matricule" name="matricule" placeholder="Ex: TAL-2026-001" required>
-            </div>
+<form action="" method="POST" class="modern-form">
+    {{ form.hidden_tag() }}
 
-            <!-- Prénom -->
-            <div class="form-group">
-                <label for="prenom">Prénom <span class="required">*</span></label>
-                <input type="text" id="prenom" name="prenom" placeholder="Ex: Moustapha" required>
-            </div>
+    <div class="form-grid">
 
-            <!-- Nom -->
-            <div class="form-group">
-                <label for="nom">Nom <span class="required">*</span></label>
-                <input type="text" id="nom" name="nom" placeholder="Ex: Diop" required>
-            </div>
-
-            <!-- Date de Naissance -->
-            <div class="form-group">
-                <label for="date_naissance">Date de Naissance <span class="required">*</span></label>
-                <input type="date" id="date_naissance" name="date_naissance" required>
-            </div>
-
-            <!-- Nom du Tuteur -->
-            <div class="form-group">
-                <label for="nom_tuteur">Nom du Tuteur <span class="required">*</span></label>
-                <input type="text" id="nom_tuteur" name="nom_tuteur" placeholder="Ex: Amadou Diop" required>
-            </div>
-
-            <!-- Téléphone du Tuteur -->
-            <div class="form-group">
-                <label for="telephone_tuteur">Téléphone du Tuteur <span class="required">*</span></label>
-                <input type="tel" id="telephone_tuteur" name="telephone_tuteur" placeholder="Ex: +221 77 555 12 34" required>
-            </div>
-
-            <!-- Classe Code -->
-            <div class="form-group full-width-mobile">
-                <label for="classe_code">Classe <span class="required">*</span></label>
-                <select id="classe_code" name="classe_code" required>
-                    <option value="" disabled selected>Sélectionnez une classe</option>
-                    <!-- TODO: ajouter les options code classe -->
-                </select>
-            </div>
+        <!-- Matricule -->
+        <div class="form-group">
+            {{ form.matricule.label }}
+            {{ form.matricule(class="form-control", placeholder="Ex: T001") }}
+            {% for error in form.matricule.errors %}
+                <small class="text-danger">{{ error }}</small>
+            {% endfor %}
         </div>
 
-        <!-- Boutons d'action -->
-        <!-- TODO: ajouter les liens des btns -->
-        <div class="form-actions">
-            <a href="#" class="btn btn-secondary">Annuler</a>
-            <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <!-- Prénom -->
+        <div class="form-group">
+            {{ form.prenom.label }}
+            {{ form.prenom(class="form-control", placeholder="Ex: Moustapha") }}
+            {% for error in form.prenom.errors %}
+                <small class="text-danger">{{ error }}</small>
+            {% endfor %}
         </div>
-    </form>
+
+        <!-- Nom -->
+        <div class="form-group">
+            {{ form.nom.label }}
+            {{ form.nom(class="form-control", placeholder="Ex: Diop") }}
+            {% for error in form.nom.errors %}
+                <small class="text-danger">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <!-- Date de naissance -->
+        <div class="form-group">
+            {{ form.date_naissance.label }}
+            {{ form.date_naissance(class="form-control") }}
+            {% for error in form.date_naissance.errors %}
+                <small class="text-danger">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <!-- Nom du tuteur -->
+        <div class="form-group">
+            {{ form.nom_tuteur.label }}
+            {{ form.nom_tuteur(class="form-control", placeholder="Ex: Amadou Diop") }}
+            {% for error in form.nom_tuteur.errors %}
+                <small class="text-danger">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <!-- Téléphone du tuteur -->
+        <div class="form-group">
+            {{ form.telephone_tuteur.label }}
+            {{ form.telephone_tuteur(class="form-control", placeholder="Ex: 771234567") }}
+            {% for error in form.telephone_tuteur.errors %}
+                <small class="text-danger">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <!-- Classe -->
+
+        <div class="form-group full-width-mobile">
+            {{ form.code_classe.label }}
+            {{ form.code_classe(class="form-select") }}
+        </div>
+
+
+    </div>
+
+    <div class="form-actions">
+        <a href="{{ url_for('talibe.liste') }}" class="btn btn-secondary">
+            Annuler
+        </a>
+
+        {{ form.submit(class="btn btn-primary") }}
+    </div>
+</form>
 </section>
 {% endblock %}

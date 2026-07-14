@@ -13,9 +13,9 @@
             <i class="fa-solid fa-magnifying-glass"></i>
             <input type="text" placeholder="Rechercher un talibé (nom)...">
         </div>
-        <button class="btn btn-primary">
+        <a href="{{ url_for('talibe.creer')}}" class="btn btn-primary">
             <i class="fa-solid fa-plus"></i> Nouveau Talibe
-        </button>
+        </a>
     </div>
 
     <!-- liste -->
@@ -35,7 +35,7 @@
             </thead>
             <tbody>
             {% for t in talibes %}
-                {% include 'talibes/_carte_talibe.html %}
+                {% include 'talibes/_carte_talibe.html' %}
             {% endfor %}
             </tbody>
         </table>
