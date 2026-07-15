@@ -1,12 +1,21 @@
 class DaaraException(RuntimeError):
-    """Exception de base de toute l'application Daara."""
     pass
 
-class TalibeIntrouvableException(DaaraException):
-    def __init__(self, matricule: str):
-        super().__init__(f"Aucun talibe pour le matricule : {matricule}")
 
 
-class TalibeDejaExistantException(DaaraException):
+class MaitreIntrouvableException(DaaraException):
     def __init__(self, matricule: str):
-        super().__init__(f"Un talibe existe deja avec le matricule : {matricule}")
+        super().__init__(f"Aucun maître pour le matricule : {matricule}")
+
+
+class MaitreDejaExistantException(DaaraException):
+    def __init__(self, matricule: str):
+        super().__init__(f"Un maître existe déjà avec le matricule : {matricule}")
+
+
+
+class SuppressionImpossibleException(DaaraException):
+    def __init__(self, message: str):
+        super().__init__(message)
+
+
