@@ -29,7 +29,7 @@
         <!-- TODO: ajouter les liens de navigation -->
         <ul class="menu-list">
             <li><a href="{{ url_for('main.dashboard') }}" class="menu-link {% if request.endpoint == 'main.dashboard' %}active{% endif %}"><i class="fa-solid fa-table-columns"></i> Dashboard</a></li>
-            <li><a href="{{ url_for('talibe.liste') }}" class="menu-link  {% if request.endpoint in ['talibe.liste','talibe.creer','talibe.modifier'] %}active{% endif %}"><i class="fa-solid fa-users"></i>{{ request.endpoint}} Talibes</a></li>
+            <li><a href="{{ url_for('talibe.liste') }}" class="menu-link  {% if request.endpoint in ['talibe.liste','talibe.creer','talibe.modifier'] %}active{% endif %}"><i class="fa-solid fa-users"></i> Talibes</a></li>
             <li><a href="#" class="menu-link"><i class="fa-solid fa-kaaba"></i> Classes</a></li>
             <li><a href="#" class="menu-link"><i class="fa-solid fa-graduation-cap"></i> Maîtres</a></li>
             <li><a href="#" class="menu-link"><i class="fa-solid fa-book-open"></i> Progressions</a></li>

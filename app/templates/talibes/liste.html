@@ -11,7 +11,10 @@
     <div class="action-bar">
         <div class="search-box">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" placeholder="Rechercher un talibé (nom)...">
+            <form action="{{ url_for('talibe.liste')}}" method="get">
+                <input type="search" name="mot" placeholder="Rechercher un talibé (nom)...">
+                <button type="submit" class="btn btn-primary">Rechercher</button>
+            </form>
         </div>
         <a href="{{ url_for('talibe.creer')}}" class="btn btn-primary">
             <i class="fa-solid fa-plus"></i> Nouveau Talibe
