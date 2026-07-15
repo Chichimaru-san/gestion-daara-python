@@ -1,22 +1,28 @@
-class DaaraException(RuntimeError):
-    """Exception de base pour toute l'application Daara."""
-    pass
+from flask_wtf import FlaskForm
+from wtforms import StringField, SubmitField
+from wtforms.validators import DataRequired, Length, Optional, Regexp
 
 
-
-class MaitreIntrouvableException(DaaraException):
-    def __init__(self, matricule: str):
-        super().__init__(f"Aucun maître pour le matricule : {matricule}")
-
-
-class MaitreDejaExistantException(DaaraException):
-    def __init__(self, matricule: str):
-        super().__init__(f"Un maître existe déjà avec le matricule : {matricule}")
-
-
-
-class SuppressionImpossibleException(DaaraException):
-    def __init__(self, message: str):
-        super().__init__(message)
-
-
+class MaitreForm(FlaskForm):
+    matricule = StringField(
+        'Matricule',
+        validators=[DataRequired(message="Le matricule est obligatoire."),
+                    Length(max=50)]
+    )
+    prenom = StringField(
+        'Prénom',
+        validators=[DataRequired(message="Le prénom est obligatoire."),
+                    Length(max=100)]
+    )
+    nom = StringField(
+        'Nom',
+        validators=[DataRequired(message="Le nom est obligatoire."),
+                    Length(max=100)]
+    )
+    telephone = StringField(
+        'Téléphone',
+        validators=[Optional(),
+                    Length(max=20),
+                    Regexp(r'^[0-9+ ]*$', message="Téléphone invalide.")]
+    )
+    submit = SubmitField('Enregistrer')

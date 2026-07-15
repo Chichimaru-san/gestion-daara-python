@@ -6,8 +6,10 @@
     <td>
         <!-- TODO: ajouter les liens pour la modification et la suppression -->
         <div class="actions-cell">
-            <a href="#" class="action-btn edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
-            <a href="#" class="action-btn delete" title="Supprimer"><i class="fa-regular fa-trash-can"></i></a>
+            <a href="{{ url_for('maitre.modifier', id=m.id) }}"
+   class="action-btn edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
+          <a href="{{ url_for('maitre.supprimer', id=m.id) }}"
+   class="action-btn delete" title="Supprimer"><i class="fa-regular fa-trash-can"></i></a>
         </div>
     </td>
 </tr>
