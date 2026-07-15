@@ -1,6 +1,7 @@
-from flask import Blueprint, render_template, flash, redirect, url_for, request
+from flask import Blueprint, render_template, flash, redirect, url_for, request, abort
 from psycopg2 import IntegrityError
 from app.forms.talibe import TalibeForm
+from app.models.classe import Classe
 from app.models.talibe import Talibe
 from app.extension import db
 
@@ -85,3 +86,51 @@ def creer():
         form=form,
     )
 
+@bp_talibe.route('/<matricule>/modifier', methods=['GET','POST'])
+def modifier(matricule):
+    talibe = db.session.get(Talibe,matricule)
+    if talibe is None:
+        abort(404)
+
+    form = TalibeForm(obj=talibe)
+    classes = Classe.query.order_by(Classe.code).all()
+
+    form.code_classe.choices = [
+        (c.code, c.libelle)
+        for c in classes
+    ]
+
+    if request.method == "GET":
+        form.code_classe.data = talibe.classe_code
+
+    if form.validate_on_submit():
+        talibe.matricule = form.matricule.data
+        talibe.prenom = form.prenom.data
+        talibe.nom = form.nom.data
+        talibe.date_naissance = form.date_naissance.data
+        talibe.nom_tuteur = form.nom_tuteur.data
+        talibe.telephone_tuteur = form.telephone_tuteur.data
+        talibe.classe = Classe.query.filter_by(code=form.code_classe.data).first()
+
+        db.session.commit()
+        flash(f"Talibe ⟪ {matricule} ⟫ modifié", "success")
+        return redirect((url_for('talibe.liste')))
+    return render_template(
+        "talibes/formulaire.html",
+        form=form,
+        talibe=talibe
+    )
+
+
+
+
+@bp_talibe.route('/<matricule>/supprimer', methods=['POST'])
+def supprimer(matricule):
+    talibe = db.session.get(Talibe, matricule)
+    if talibe is None:
+        abort(404)
+
+    db.session.delete(talibe)
+    db.session.commit()
+    flash("Talibe supprimé avec succès", "success")
+    return redirect(url_for('talibe.liste'))

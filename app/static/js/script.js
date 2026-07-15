@@ -9,3 +9,12 @@ document.addEventListener('DOMContentLoaded', function () {
         mainContent.classList.toggle('full-width');
     });
 });
+
+// flash messages
+document.querySelectorAll(".close-flash").forEach(button => {
+
+    button.addEventListener("click", () => {
+        button.parentElement.remove();
+    });
+
+});

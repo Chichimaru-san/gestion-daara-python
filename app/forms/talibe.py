@@ -64,3 +64,4 @@ class TalibeForm(FlaskForm):
         
         if today.year - field.data.year -  ((today.month, today.day) < (field.data.month, field.data.day)) < 2:
             raise ValidationError("L'âge minum requis est 2 ans")
+

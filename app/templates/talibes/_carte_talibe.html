@@ -9,8 +9,13 @@
     <td>
         <!-- TODO: ajouter les url vers supp et edit avec les matricules des talibes -->
         <div class="actions-cell">
-            <a href="#" class="action-btn edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
-            <a href="#" class="action-btn delete" title="Supprimer"><i class="fa-regular fa-trash-can"></i></a>
+            <a href="{{ url_for('talibe.modifier', matricule=t.matricule) }}" class="action-btn edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
+
+            <form action="{{ url_for('talibe.supprimer', matricule=t.matricule) }}" method="POST" onsubmit="return confirm('Voulez-vous supprimer ce talibé ?');">
+                <button type="submit" class="action-btn delete">
+                    <i class="fa-regular fa-trash-can"></i>
+                </button>
+            </form>
         </div>
     </td>
 </tr>
