@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Formulaire Progression{% endblock %}
+{% block heading %}Nouvelle Évaluation{% endblock %}
+
+{% block content %}
+<section class="glass-card">
+    <div class="form-header">
+        <h2>Enregistrer une Progression</h2>
+        <p>Renseignez le niveau de mémorisation atteint par le talibé.</p>
+    </div>
+
+    <form action="" method="POST" class="modern-form">
+        <div class="form-grid">
+            <!-- Talibé Matricule (FK) -->
+            <div class="form-group">
+                <label for="talibe_matricule">Talibé <span class="required">*</span></label>
+                <select id="talibe_matricule" name="talibe_matricule" required>
+                    <option value="" disabled selected>Sélectionnez le talibé</option>
+                    <!-- TODO: boucler sur la liste des talibés -->
+                    <option value="TAL-2026-001">TAL-2026-001 (Moustapha Diop)</option>
+                </select>
+            </div>
+
+            <!-- Date d'Évaluation -->
+            <div class="form-group">
+                <label for="date_evaluation">Date de l'Évaluation <span class="required">*</span></label>
+                <input type="date" id="date_evaluation" name="date_evaluation" required>
+            </div>
+
+            <!-- Sourate -->
+            <div class="form-group">
+                <label for="sourate">Sourate <span class="required">*</span></label>
+                <input type="text" id="sourate" name="sourate" placeholder="Ex: Al-Baqara" required>
+            </div>
+
+            <!-- Nombre de versets -->
+            <div class="form-group">
+                <label for="nombre_versets">Nombre de versets mémorisés <span class="required">*</span></label>
+                <input type="number" id="nombre_versets" name="nombre_versets" min="1" placeholder="Ex: 5" required>
+            </div>
+
+            <!-- Observations (Prend toute la largeur sur la grille) -->
+            <div class="form-group full-width-mobile" style="grid-column: span 2;">
+                <label for="observations">Observations</label>
+                <input type="text" id="observations" name="observations" placeholder="Ex: Très bonne prononciation, à réviser légèrement">
+            </div>
+        </div>
+
+        <!-- Boutons d'action -->
+        <div class="form-actions">
+            <a href="#" class="btn btn-secondary">Annuler</a>
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

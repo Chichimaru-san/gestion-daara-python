@@ -1,0 +1,185 @@
+
+/* Content Card Glassmorphism */
+.glass-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 10px 30px rgba(28, 144, 120, 0.04);
+    border-radius: 16px;
+    padding: 30px;
+}
+
+/* Action Bar (Search & Add) */
+.action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    gap: 20px;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #718096;
+    font-size: 14px;
+}
+
+.search-box input {
+    padding: 10px 16px 10px 40px;
+    width: 300px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    background: white;
+    border-radius: 20px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+    border-color: #1c9078;
+    box-shadow: 0 0 0 3px rgba(28, 144, 120, 0.1);
+}
+
+/* Boutons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.btn-primary {
+    background: #1c9078;
+    color: white;
+    box-shadow: 0 4px 12px rgba(28, 144, 120, 0.2);
+}
+
+.btn-primary:hover {
+    background: #156d5b;
+    transform: translateY(-1px);
+}
+
+/* Table Design */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.modern-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.modern-table th {
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #718096;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.modern-table tr.table-row {
+    background: rgba(255, 255, 255, 0.4);
+    transition: all 0.2s ease;
+}
+
+.modern-table tr.table-row:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: scale(1.002);
+    box-shadow: 0 4px 15px rgba(28, 144, 120, 0.03);
+}
+
+.modern-table td {
+    padding: 16px 18px;
+    font-size: 14px;
+    color: #2d3748;
+    border-top: 1px solid rgba(255, 255, 255, 0.6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+    vertical-align: middle;
+}
+
+.modern-table td:first-child {
+    border-left: 1px solid rgba(255, 255, 255, 0.6);
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+    font-weight: 600;
+    color: #1c9078;
+}
+
+.modern-table td:last-child {
+    border-right: 1px solid rgba(255, 255, 255, 0.6);
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+/* Badges & Actions */
+.badge-classe {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(28, 144, 120, 0.1);
+    color: #1c9078;
+    border: 1px solid rgba(28, 144, 120, 0.15);
+}
+
+.actions-cell {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.action-btn.edit {
+    color: #718096;
+}
+
+.action-btn.edit:hover {
+    color: #1c9078;
+    background: rgba(28, 144, 120, 0.1);
+}
+
+.action-btn.delete {
+    color: #718096;
+}
+
+.action-btn.delete:hover {
+    color: #e53e3e;
+    background: rgba(229, 62, 62, 0.1);
+    border-color: rgba(229, 62, 62, 0.1);
+}
+
+
