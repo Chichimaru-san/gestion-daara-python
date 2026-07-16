@@ -9,6 +9,7 @@
     
     <!-- action bar -->
     <div class="action-bar">
+        <!-- Bar de recherche -->
         <div class="search-box">
             <i class="fa-solid fa-magnifying-glass"></i>
             <form action="{{ url_for('talibe.liste')}}" method="get">
@@ -16,9 +17,16 @@
                 <button type="submit" class="btn btn-primary">Rechercher</button>
             </form>
         </div>
-        <a href="{{ url_for('talibe.creer')}}" class="btn btn-primary">
-            <i class="fa-solid fa-plus"></i> Nouveau Talibe
-        </a>
+        <div style="display: flex; gap: 12px;">
+            <!-- Bouton Exporter discret -->
+            <a href="{{ url_for('talibe.exporter', mot=request.args.get('mot')) }}" class="btn btn-secondary">
+                <i class="fa-solid fa-download"></i> Exporter
+            </a>
+            <!-- Bouton creer -->
+            <a href="{{ url_for('talibe.creer')}}" class="btn btn-primary">
+                <i class="fa-solid fa-plus"></i> Nouveau Talibe
+            </a>
+        </div>
     </div>
 
     <!-- liste -->

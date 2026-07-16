@@ -1,27 +1,26 @@
-from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
+from datetime import datetime
+
+from flask import Blueprint, flash, redirect, render_template, request, url_for
 
 from app.exceptions import TalibeDejaExistantException, TalibeIntrouvableException
 from app.extension import db
 from app.forms.talibe import TalibeForm
 from app.models.classe import Classe
 from app.models.talibe import Talibe
+from app.utils.csv_exporter import exporter_csv
 
 bp_talibe = Blueprint("talibe", __name__, url_prefix="/talibes")
 
 
 def _filtrer_requete():
     q = Talibe.query
-
-    mot = request.args.get("mot")
-
+    mot = request.args.get("mot", "").strip()
     if mot:
         q = q.filter(
             Talibe.nom.ilike(f"%{mot}%")
             | Talibe.prenom.ilike(f"%{mot}%")
         )
-
-    return q.order_by(Talibe.nom.asc())
-
+    return q.order_by(Talibe.classe_code.asc(), Talibe.nom.asc())
 
 @bp_talibe.route("/")
 def liste():
@@ -122,3 +121,22 @@ def supprimer(matricule):
     except TalibeIntrouvableException as e:
         flash(str(e),"danger") 
         return redirect(url_for("talibe.liste"))
+
+@bp_talibe.route("/exporter")
+def exporter():
+    entetes = [
+        "Matricule",
+        "Prenom",
+        "Nom",
+        "Date de naissance",
+        "Classe"
+    ]
+    
+    talibes = _filtrer_requete().all()
+    
+    lignes = []
+    for t in talibes:
+        lignes.append([ t.matricule, t.prenom, t.nom, t.date_naissance.strftime("%d/%m/%Y") , t.classe.libelle ])
+    
+    
+    return exporter_csv(f"talibes_{datetime.now()}.csv",entetes,lignes)
