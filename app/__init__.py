@@ -1,18 +1,22 @@
-from flask import Flask
-from app.extension import db, migrate
-from config import config
 
-def create_app(nom_config="dev"):
+
+
+from flask import Flask
+
+from config import DevelopmentConfig
+from app.extension import db, migrate
+
+
+def create_app(config_class=DevelopmentConfig):
     app = Flask(__name__)
-    
-    app.config.from_object(config.get(nom_config, config['development']))
-    
+    app.config.from_object(config_class)
+
     db.init_app(app)
-    migrate.init_app(app,db)
-    
+    migrate.init_app(app, db)
+  
     from app.views.main import bp_main
-    from app.views.talibe import bp_talibe
-    from app.models.classe import Classe
+    from app.views.maitre import bp_maitre
+
     app.register_blueprint(bp_main)
-    app.register_blueprint(bp_talibe)
+    app.register_blueprint(bp_maitre)
     return app

@@ -4,12 +4,18 @@
     <td>{{ m.nom }}</td>
     <td>{{ m.telephone }}</td>
     <td>
-        <!-- TODO: ajouter les liens pour la modification et la suppression -->
         <div class="actions-cell">
-            <a href="{{ url_for('maitre.modifier', id=m.id) }}"
+            <a href="{{ url_for('maitre.modifier', matricule=m.matricule) }}"
    class="action-btn edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
-          <a href="{{ url_for('maitre.supprimer', id=m.id) }}"
-   class="action-btn delete" title="Supprimer"><i class="fa-regular fa-trash-can"></i></a>
+
+            <form action="{{ url_for('maitre.supprimer', matricule=m.matricule) }}"
+                  method="POST" style="display:inline;"
+                  onsubmit="return confirm('Supprimer le maître {{ m.matricule }} ?');">
+                {{ csrf_token() }}
+                <button type="submit" class="action-btn delete" title="Supprimer">
+                    <i class="fa-regular fa-trash-can"></i>
+                </button>
+            </form>
         </div>
     </td>
 </tr>

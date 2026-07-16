@@ -1,31 +1,28 @@
 {% extends 'base.html' %}
-
 {% block title %}Liste des Maîtres{% endblock %}
 {% block heading %}Maîtres{% endblock %}
-
 {% block content %}
 <section class="glass-card">
     
     <!-- action bar -->
     <div class="action-bar">
-        <div class="search-box">
+        <form method="GET" action="{{ url_for('maitre.liste') }}" class="search-box">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" placeholder="Rechercher un maître (nom, matricule)...">
-        </div>
+            <input type="text" name="q" value="{{ q }}" placeholder="Rechercher un maître (nom, matricule)...">
+        </form>
         <a href="{{ url_for('maitre.creer') }}" class="btn btn-primary">
-            <i class="fa-solid fa-plus"></i> Nouveau Maître
+            <i class="fa-solid fa-plus"></i> Nouveau Maitre
         </a>
     </div>
-
     <!-- liste -->
     <div class="table-container">
         <table class="modern-table">
             <thead>
                 <tr>
                     <th>Matricule</th>
-                    <th>Prénom</th>
+                    <th>Prenom</th>
                     <th>Nom</th>
-                    <th>Téléphone</th>
+                    <th>Tel�phone</th>
                     <th style="width: 100px;">Actions</th>
                 </tr>
             </thead>
