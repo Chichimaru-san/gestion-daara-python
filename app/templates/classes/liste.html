@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Classes{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Classes</h4>
+  <a href="{{ url_for('classes.creer') }}" class="btn btn-success">
+    + Nouvelle Classe
+  </a>
+</div>
+
+<form method="get" action="{{ url_for('classes.lister') }}" class="row g-2 mb-3 align-items-center">
+  <div class="col-sm-6 col-md-4">
+    <input type="text" name="q" value="{{ q or '' }}" class="form-control"
+           placeholder="Rechercher une classe (code, libelle)...">
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-outline-secondary">Rechercher</button>
+  </div>
+  {% if q %}
+  <div class="col-auto">
+    <a href="{{ url_for('classes.lister') }}" class="btn btn-outline-danger">Reinitialiser</a>
+  </div>
+  {% endif %}
+  <div class="col-auto ms-auto">
+    <a href="{{ url_for('classes.exporter', q=q) }}" class="btn btn-outline-success">
+      Exporter CSV
+    </a>
+  </div>
+</form>
+
+<div class="table-responsive">
+  <table class="table table-hover align-middle bg-white">
+    <thead>
+      <tr>
+        <th>CODE</th>
+        <th>LIBELLE</th>
+        <th>NIVEAU</th>
+        <th>MAITRE</th>
+        <th>TALIBES</th>
+        <th>ACTIONS</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for classe in classes %}
+      <tr>
+        <td><strong>{{ classe.code }}</strong></td>
+        <td>{{ classe.libelle }}</td>
+        <td>{{ classe.niveau or '-' }}</td>
+        <td>{{ classe.maitre.prenom }} {{ classe.maitre.nom }}</td>
+        <td>{{ classe.talibes|length }}</td>
+        <td>
+          <a href="{{ url_for('classes.modifier', code=classe.code) }}"
+             class="btn btn-sm btn-outline-primary" title="Modifier">&#9998;</a>
+          <form method="post" action="{{ url_for('classes.supprimer', code=classe.code) }}"
+                class="d-inline" onsubmit="return confirm('Supprimer cette classe ?');">
+            {{ csrf_token() }}
+            <button type="submit" class="btn btn-sm btn-outline-danger" title="Supprimer">&#128465;</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="6" class="text-center text-muted py-4">Aucune classe trouvee.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

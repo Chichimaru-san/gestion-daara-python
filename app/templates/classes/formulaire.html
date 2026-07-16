@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Modifier la Classe' if classe else 'Nouvelle Classe' }}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0">
+  <div class="card-body p-4">
+    <h5 class="card-title fw-bold text-success">
+      {{ 'Modifier la Classe' if classe else 'Enregistrer une Classe' }}
+    </h5>
+    <p class="text-muted small mb-4">
+      Renseignez les informations de la classe (halqa).
+    </p>
+
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Code <span class="text-danger">*</span></label>
+          {{ form.code(class_="form-control", readonly=(classe is not none), placeholder="Ex: CLS-BAQ") }}
+          {% for e in form.code.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Libelle <span class="text-danger">*</span></label>
+          {{ form.libelle(class_="form-control", placeholder="Ex: Classe Al-Baqara") }}
+          {% for e in form.libelle.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Niveau</label>
+          {{ form.niveau(class_="form-control", placeholder="Ex: Debutant") }}
+          {% for e in form.niveau.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Maitre <span class="text-danger">*</span></label>
+          {{ form.maitre_matricule(class_="form-select") }}
+          {% for e in form.maitre_matricule.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+      </div>
+
+      <div class="text-end mt-4">
+        <a href="{{ url_for('classes.lister') }}" class="btn btn-outline-secondary">Annuler</a>
+        {{ form.submit(class_="btn btn-success ms-2") }}
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
