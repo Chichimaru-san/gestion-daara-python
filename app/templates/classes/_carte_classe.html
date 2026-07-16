@@ -1,0 +1,17 @@
+<tr class="table-row">
+    <td>{{ c.code }}</td>
+    <td>{{ c.libelle }}</td>
+    <td>{{ c.niveau }}</td>
+    <td><span class="badge-classe">{{ c.maitre_matricule }}</span></td>
+    <td>
+        <div class="actions-cell">
+            <a href="{{ url_for('classes.modifier', code=c.code) }}" class="action-btn edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
+            <form action="{{ url_for('classes.supprimer', code=c.code) }}" method="POST" onsubmit="return confirm('Voulez-vous supprimer cette classe ?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="action-btn delete">
+                    <i class="fa-regular fa-trash-can"></i>
+                </button>
+            </form>
+        </div>
+    </td>
+</tr>

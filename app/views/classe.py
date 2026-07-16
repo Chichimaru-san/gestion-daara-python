@@ -1,5 +1,11 @@
-from datetime import datetime
+"""
+Blueprint (controleur MVC) pour l'entite Classe.
+Interroge directement la base via db.session / Model.query (pas de
+couche repository intermediaire), conformement au sujet.
+"""
+
 from flask import Blueprint, render_template, request, redirect, url_for, flash
+
 from app.extension import db
 from app.models.classe import Classe
 from app.models.maitre import Maitre
@@ -7,155 +13,116 @@ from app.forms.classe import ClasseForm
 from app.exceptions import (
     ClasseIntrouvableException,
     ClasseDejaExistanteException,
-    SuppressionImpossibleException
+    SuppressionImpossibleException,
 )
 from app.utils.csv_exporter import exporter_csv
 
-# Déclaration du Blueprint avec le préfixe d'URL correspondant
-bp_classes = Blueprint('classes', __name__, url_prefix='/classes')
+bp_classes = Blueprint("classes", __name__, url_prefix="/classes")
 
 
-@bp_classes.route('/')
-def lister():
-    q = request.args.get('q', '').strip()
+def _charger_choix_maitres(form):
+    """Alimente le SelectField maitre_matricule depuis la BDD (obligatoire, jamais de saisie libre)."""
+    form.maitre_matricule.choices = [
+        (m.matricule, f"{m.prenom} {m.nom}")
+        for m in Maitre.query.order_by(Maitre.nom).all()
+    ]
 
+
+def _filtrer(q):
     query = Classe.query
-
-    # Filtre de recherche par libellé ou code
     if q:
         query = query.filter(
-            (Classe.libelle.ilike(f'%{q}%')) |
-            (Classe.code.ilike(f'%{q}%'))
+            Classe.libelle.ilike(f"%{q}%") | Classe.code.ilike(f"%{q}%")
         )
-
-    classes = query.order_by(Classe.libelle).all()
-    return render_template('classes/liste.html', classes=classes, q=q)
+    return query.order_by(Classe.code).all()
 
 
-@bp_classes.route('/nouveau', methods=['GET', 'POST'])
+@bp_classes.route("/")
+def lister():
+    q = request.args.get("q", "").strip()
+    classes = _filtrer(q)
+    return render_template("classes/liste.html", classes=classes, q=q)
+
+
+@bp_classes.route("/nouveau", methods=["GET", "POST"])
 def creer():
     form = ClasseForm()
-    form.maitre_matricule.choices = [
-        (m.matricule, f"{m.prenom} {m.nom}") for m in Maitre.query.order_by(Maitre.nom).all()
-    ]
+    _charger_choix_maitres(form)
 
     if form.validate_on_submit():
         try:
-            # Vérification de l'unicité de la clé primaire (saisie utilisateur)
             if db.session.get(Classe, form.code.data):
                 raise ClasseDejaExistanteException(form.code.data)
 
-            nouvelle_classe = Classe(
+            classe = Classe(
                 code=form.code.data,
                 libelle=form.libelle.data,
                 niveau=form.niveau.data,
-                maitre_matricule=form.maitre_matricule.data
+                maitre_matricule=form.maitre_matricule.data,
             )
-            db.session.add(nouvelle_classe)
+            db.session.add(classe)
             db.session.commit()
-
-            flash('La classe a été ajoutée avec succès.', 'success')
-            return redirect(url_for('classes.lister'))
-
+            flash("Classe ajoutee avec succes.", "success")
+            return redirect(url_for("classes.lister"))
         except ClasseDejaExistanteException as e:
-            db.session.rollback()
-            flash(str(e), 'danger')
+            flash(str(e), "danger")
 
-    return render_template('classes/formulaire.html', form=form, classe=None)
+    return render_template("classes/formulaire.html", form=form, classe=None)
 
 
-@bp_classes.route('/<code_classe>/modifier', methods=['GET', 'POST'])
-def modifier(code_classe):
-    """
-    Formulaire de modification d'une classe existante.
-    Le code d'une classe (clé primaire) est en lecture seule dans le template.
-    """
-    classe = db.session.get(Classe, code_classe)
+@bp_classes.route("/<code>/modifier", methods=["GET", "POST"])
+def modifier(code):
+    classe = db.session.get(Classe, code)
     if not classe:
-        raise ClasseIntrouvableException(code_classe)
+        flash(str(ClasseIntrouvableException(code)), "danger")
+        return redirect(url_for("classes.lister"))
 
-    # On lie le formulaire à l'instance existante
     form = ClasseForm(obj=classe)
+    _charger_choix_maitres(form)
 
-    # Alimentation de la liste déroulante des maîtres
-    form.maitre_matricule.choices = [
-        (m.matricule, f"{m.prenom} {m.nom}") for m in Maitre.query.order_by(Maitre.nom).all()
-    ]
+    if request.method == "GET":
+        # pre-selectionne le maitre actuel dans le SelectField
+        form.maitre_matricule.data = classe.maitre_matricule
 
     if form.validate_on_submit():
-        try:
-            # Mise à jour des valeurs
-            classe.libelle = form.libelle.data
-            classe.niveau = form.niveau.data
-            classe.maitre_matricule = form.maitre_matricule.data
+        # le code (cle) reste en lecture seule : on ne le modifie jamais ici
+        classe.libelle = form.libelle.data
+        classe.niveau = form.niveau.data
+        classe.maitre_matricule = form.maitre_matricule.data
+        db.session.commit()
+        flash("Classe modifiee avec succes.", "success")
+        return redirect(url_for("classes.lister"))
 
-            db.session.commit()
-            flash('La classe a été modifiée avec succès.', 'success')
-            return redirect(url_for('classes.lister'))
-
-        except Exception as e:
-            db.session.rollback()
-            flash(f"Une erreur est survenue lors de la modification : {str(e)}", 'danger')
-
-    return render_template('classes/formulaire.html', form=form, classe=classe)
+    return render_template("classes/formulaire.html", form=form, classe=classe)
 
 
-@bp_classes.route('/<code_classe>/supprimer', methods=['POST'])
-def supprimer(code_classe):
-    """
-    Supprime une classe si elle ne possède pas de talibés rattachés.
-    """
-    classe = db.session.get(Classe, code_classe)
-    if not classe:
-        raise ClasseIntrouvableException(code_classe)
-
+@bp_classes.route("/<code>/supprimer", methods=["POST"])
+def supprimer(code):
     try:
-        # Règle métier : Suppression INTERDITE si la classe contient au moins un talibé
-        if len(classe.talibes) > 0:
+        classe = db.session.get(Classe, code)
+        if not classe:
+            raise ClasseIntrouvableException(code)
+        if classe.talibes:
             raise SuppressionImpossibleException(
-                f"Suppression impossible : La classe '{classe.libelle}' contient encore des talibés."
+                "Impossible de supprimer cette classe : elle contient encore des talibes."
             )
-
         db.session.delete(classe)
         db.session.commit()
-        flash('La classe a été supprimée avec succès.', 'success')
+        flash("Classe supprimee avec succes.", "success")
+    except (ClasseIntrouvableException, SuppressionImpossibleException) as e:
+        flash(str(e), "danger")
 
-    except SuppressionImpossibleException as e:
-        flash(str(e), 'danger')
-    except Exception as e:
-        db.session.rollback()
-        flash(f"Erreur lors de la suppression : {str(e)}", 'danger')
-
-    return redirect(url_for('classes.lister'))
+    return redirect(url_for("classes.lister"))
 
 
-@bp_classes.route('/exporter')
+@bp_classes.route("/exporter")
 def exporter():
-    q = request.args.get('q', '').strip()
+    q = request.args.get("q", "").strip()
+    classes = _filtrer(q)
 
-    query = Classe.query
-    if q:
-        query = query.filter(
-            (Classe.libelle.ilike(f'%{q}%')) |
-            (Classe.code.ilike(f'%{q}%'))
-        )
-
-    classes = query.order_by(Classe.libelle).all()
-
-    # Préparation des en-têtes et des lignes de données pour le CSV
-    entetes = ['Code', 'Libellé', 'Niveau', 'Nom Enseignant / Maître']
-    lignes = []
-
-    for c in classes:
-        maitre_nom = f"{c.maitre.prenom} {c.maitre.nom}" if c.maitre else "Non assigné"
-        lignes.append([
-            c.code,
-            c.libelle,
-            c.niveau,
-            maitre_nom
-        ])
-
-    # Génération du nom de fichier dynamique avec la date et l'heure actuelles
-    nom_fichier = f"classes_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
-
-    return exporter_csv(nom_fichier, entetes, lignes)
+    entetes = ["code", "libelle", "niveau", "maitre"]
+    lignes = [
+        [c.code, c.libelle, c.niveau or "", f"{c.maitre.prenom} {c.maitre.nom}"]
+        for c in classes
+    ]
+    return exporter_csv("classes.csv", entetes, lignes)
