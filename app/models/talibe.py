@@ -1,11 +1,12 @@
+from app.extension import db
 from app.models.base import BaseModel
-from app.extension import db 
+
 
 class Talibe(BaseModel):
    
    __tablename__ = "talibes"
    
-   matricule = db.Column(db.String(50),unique=True, primary_key=True)
+   matricule = db.Column(db.String(50), primary_key=True)
    prenom = db.Column(db.String(100), nullable=False)
    nom = db.Column(db.String(100), nullable=False)
    date_naissance = db.Column(db.Date)

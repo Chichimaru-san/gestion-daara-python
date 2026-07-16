@@ -1,7 +1,6 @@
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
-from psycopg2 import IntegrityError
 
-from app.exceptions import TalibeDejaExistantException
+from app.exceptions import TalibeDejaExistantException, TalibeIntrouvableException
 from app.extension import db
 from app.forms.talibe import TalibeForm
 from app.models.classe import Classe
@@ -38,7 +37,6 @@ def liste():
 
 @bp_talibe.route("/nouveau", methods=["GET", "POST"])
 def creer():
-    from app.models.classe import Classe
 
     form = TalibeForm()
 
@@ -54,13 +52,17 @@ def creer():
             telephone_tuteur=form.telephone_tuteur.data,
             classe=Classe.query.filter_by(code=form.code_classe.data).first(),
         )
+        
         try:
             if db.session.get(Talibe, form.matricule.data):
                 raise TalibeDejaExistantException(form.matricule.data)
+            
             db.session.add(talibe)
             db.session.commit()
             flash("Talibe ajouté avec succés", "success")
+            
             return redirect(url_for("talibe.liste"))
+        
         except TalibeDejaExistantException as e:
             flash(str(e), "danger")
 
@@ -72,40 +74,51 @@ def creer():
 
 @bp_talibe.route("/<matricule>/modifier", methods=["GET", "POST"])
 def modifier(matricule):
-    talibe = db.session.get(Talibe, matricule)
-    if talibe is None:
-        abort(404)
+    try:
+        talibe = db.session.get(Talibe, matricule)
+        if talibe is None:
+            raise TalibeIntrouvableException(matricule)
+        
+        form = TalibeForm(obj=talibe)
+        form.code_classe.choices = [(c.code, c.libelle) for c in Classe.query.all()]
 
-    form = TalibeForm(obj=talibe)
-    classes = Classe.query.order_by(Classe.code).all()
 
-    form.code_classe.choices = [(c.code, c.libelle) for c in classes]
+        if request.method == "GET":
+            form.code_classe.data = talibe.classe_code
 
-    if request.method == "GET":
-        form.code_classe.data = talibe.classe_code
+        if form.validate_on_submit():
+            talibe.prenom = form.prenom.data
+            talibe.nom = form.nom.data
+            talibe.date_naissance = form.date_naissance.data
+            talibe.nom_tuteur = form.nom_tuteur.data
+            talibe.telephone_tuteur = form.telephone_tuteur.data
+            talibe.classe = Classe.query.filter_by(code=form.code_classe.data).first()
 
-    if form.validate_on_submit():
-        talibe.matricule = form.matricule.data
-        talibe.prenom = form.prenom.data
-        talibe.nom = form.nom.data
-        talibe.date_naissance = form.date_naissance.data
-        talibe.nom_tuteur = form.nom_tuteur.data
-        talibe.telephone_tuteur = form.telephone_tuteur.data
-        talibe.classe = Classe.query.filter_by(code=form.code_classe.data).first()
+            db.session.commit()
+            flash(f"Talibe ⟪ {matricule} ⟫ modifié", "success")
+            return redirect((url_for("talibe.liste")))
+        return render_template("talibes/formulaire.html", form=form, talibe=talibe)
+    
+    except TalibeIntrouvableException as e:
+        flash(str(e),"danger")
+        return redirect(url_for("talibe.liste"))
+        
+        
 
-        db.session.commit()
-        flash(f"Talibe ⟪ {matricule} ⟫ modifié", "success")
-        return redirect((url_for("talibe.liste")))
-    return render_template("talibes/formulaire.html", form=form, talibe=talibe)
+    
 
 
 @bp_talibe.route("/<matricule>/supprimer", methods=["POST"])
 def supprimer(matricule):
     talibe = db.session.get(Talibe, matricule)
-    if talibe is None:
-        abort(404)
+    try:
+        if talibe is None:
+            raise TalibeIntrouvableException(matricule)
 
-    db.session.delete(talibe)
-    db.session.commit()
-    flash("Talibe supprimé avec succès", "success")
-    return redirect(url_for("talibe.liste"))
+        db.session.delete(talibe)
+        db.session.commit()
+        flash("Talibe supprimé avec succès", "success")
+        return redirect(url_for("talibe.liste"))
+    except TalibeIntrouvableException as e:
+        flash(str(e),"danger") 
+        return redirect(url_for("talibe.liste"))

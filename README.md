@@ -5,22 +5,22 @@ Ce document répertorie l'ensemble des tâches d'intégration et de dynamisation
 ---
 
 ## 📋 Global & Layout (`base.html`)
-- [ ] Mettre en place le changement de classe dynamique `active` sur les liens de la `sidebar` en utilisant `request.endpoint` ou un script de détection JavaScript. *(chichimaru: après que la logique python soit intégrée)*
+- [x] Mettre en place le changement de classe dynamique `active` sur les liens de la `sidebar` en utilisant `request.endpoint` ou un script de détection JavaScript. *(chichimaru: après que la logique python soit intégrée)*
 
 ---
 
 ## 👥 Module : Talibés
 
 ### Liste (`liste.html` & `_carte_talibe.html`)
-- [ ] Configurer la route et le lien dynamique sur le bouton `+ Nouveau Talibe` pour rediriger vers le formulaire de création.
-- [ ] Connecter le champ de recherche textuel pour filtrer la liste des talibés par nom (côté serveur ou via JavaScript).
-- [ ] Configurer le lien d'édition `<a href="...">` dans la cellule des actions en y injectant le `talibe.matricule`.
-- [ ] Configurer le lien de suppression `<a href="...">` dans la cellule des actions en y injectant le `talibe.matricule`.
+- [x] Configurer la route et le lien dynamique sur le bouton `+ Nouveau Talibe` pour rediriger vers le formulaire de création.
+- [x] Connecter le champ de recherche textuel pour filtrer la liste des talibés par nom (côté serveur ou via JavaScript).
+- [x] Configurer le lien d'édition `<a href="...">` dans la cellule des actions en y injectant le `talibe.matricule`.
+- [x] Configurer le lien de suppression `<a href="...">` dans la cellule des actions en y injectant le `talibe.matricule`.
 
 ### Formulaire (`formulaire.html`)
 - [ ] Configurer l'attribut `action` de la balise `<form>` avec la route de soumission appropriée.
-- [ ] Remplacer les options statiques de la balise `<select name="classe_code">` par une boucle dynamique `{% for classe in classes %}` afin d'afficher les codes de classes disponibles en base de données.
-- [ ] Ajouter la redirection sur le bouton `Annuler` (vers la liste des talibés).
+- [x] Remplacer les options statiques de la balise `<select name="classe_code">` par une boucle dynamique `{% for classe in classes %}` afin d'afficher les codes de classes disponibles en base de données.
+- [x] Ajouter la redirection sur le bouton `Annuler` (vers la liste des talibés).
 
 ---
 
