@@ -6,12 +6,12 @@
     <td>
         <div class="actions-cell">
             <a href="{{ url_for('maitre.modifier', matricule=m.matricule) }}"
-   class="action-btn edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
+               class="action-btn edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
 
             <form action="{{ url_for('maitre.supprimer', matricule=m.matricule) }}"
                   method="POST" style="display:inline;"
                   onsubmit="return confirm('Supprimer le maître {{ m.matricule }} ?');">
-                {{ csrf_token() }}
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <button type="submit" class="action-btn delete" title="Supprimer">
                     <i class="fa-regular fa-trash-can"></i>
                 </button>

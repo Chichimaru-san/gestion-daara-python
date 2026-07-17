@@ -1,10 +1,7 @@
-
-
-
 from flask import Flask
 
 from config import DevelopmentConfig
-from app.extension import db, migrate
+from app.extension import db, migrate, csrf
 
 
 def create_app(config_class=DevelopmentConfig):
@@ -13,7 +10,8 @@ def create_app(config_class=DevelopmentConfig):
 
     db.init_app(app)
     migrate.init_app(app, db)
-  
+    csrf.init_app(app)
+
     from app.views.main import bp_main
     from app.views.maitre import bp_maitre
 

@@ -1,48 +1,70 @@
 {% extends 'base.html' %}
 
-{% block title %}Formulaire Maître{% endblock %}
-{% block heading %}Nouveau Maître{% endblock %}
+{% block title %}{% if maitre %}Modifier Maître{% else %}Nouveau Maître{% endif %}{% endblock %}
+{% block heading %}{% if maitre %}Modifier Maître{% else %}Nouveau Maître{% endif %}{% endblock %}
 
 {% block content %}
 <section class="glass-card">
     <div class="form-header">
         <h2>Informations du Maître Enseignant</h2>
-        <p>Veuillez renseigner les coordonnées du nouveau maître.</p>
+        <p>
+            {% if maitre %}
+                Modifiez les coordonnées du maître {{ maitre.matricule }}.
+            {% else %}
+                Veuillez renseigner les coordonnées du nouveau maître.
+            {% endif %}
+        </p>
     </div>
 
-    <form action="" method="POST" class="modern-form">
+    <form method="POST" class="modern-form" novalidate>
+        {{ form.hidden_tag() }}
+
         <div class="form-grid">
             <!-- Matricule -->
             <div class="form-group">
                 <label for="matricule">Matricule <span class="required">*</span></label>
-                <input type="text" id="matricule" name="matricule" placeholder="Ex: MTR-2026-001" required>
+                {% if maitre %}
+                    {{ form.matricule(readonly=true, id="matricule") }}
+                {% else %}
+                    {{ form.matricule(placeholder="Ex: MTR-2026-001", id="matricule") }}
+                {% endif %}
+                {% for error in form.matricule.errors %}
+                    <span class="text-danger">{{ error }}</span>
+                {% endfor %}
             </div>
 
             <!-- Prénom -->
             <div class="form-group">
                 <label for="prenom">Prénom <span class="required">*</span></label>
-                <input type="text" id="prenom" name="prenom" placeholder="Ex: Ahmadou" required>
+                {{ form.prenom(placeholder="Ex: Ahmadou", id="prenom") }}
+                {% for error in form.prenom.errors %}
+                    <span class="text-danger">{{ error }}</span>
+                {% endfor %}
             </div>
 
             <!-- Nom -->
             <div class="form-group">
                 <label for="nom">Nom <span class="required">*</span></label>
-                <input type="text" id="nom" name="nom" placeholder="Ex: Cissé" required>
+                {{ form.nom(placeholder="Ex: Cissé", id="nom") }}
+                {% for error in form.nom.errors %}
+                    <span class="text-danger">{{ error }}</span>
+                {% endfor %}
             </div>
 
             <!-- Téléphone -->
             <div class="form-group">
-                <label for="telephone">Téléphone <span class="required">*</span></label>
-                <input type="tel" id="telephone" name="telephone" placeholder="Ex: +221 77 123 45 67" required>
+                <label for="telephone">Téléphone</label>
+                {{ form.telephone(placeholder="Ex: +221 77 123 45 67", id="telephone") }}
+                {% for error in form.telephone.errors %}
+                    <span class="text-danger">{{ error }}</span>
+                {% endfor %}
             </div>
         </div>
 
         <!-- Boutons d'action -->
-        <!-- TODO: ajouter les liens -->
         <div class="form-actions">
-            <a href="{{ url_for('maitre.liste') }}"
-   class="btn btn-secondary">Annuler</a>
-            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a href="{{ url_for('maitre.liste') }}" class="btn btn-secondary">Annuler</a>
+            {{ form.submit(class="btn btn-primary") }}
         </div>
     </form>
 </section>
