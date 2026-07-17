@@ -16,15 +16,10 @@
             <!-- Talibé Matricule (FK) -->
             <div class="form-group">
                 <label for="talibe_matricule">Talibé <span class="required">*</span></label>
-                <select id="talibe_matricule" name="talibe_matricule" required>
-                    <option value="" disabled selected>Sélectionnez le talibé</option>
-                    <!-- TODO: boucler sur la liste des talibés -->
-                     {{ form.talibe_matricule(class="form-select") }}
-                    {% for error in form.talibe_matricule.errors %}
-                        <span class="form-error">{{ error }}</span>
-                    {% endfor %}
-                    <option value="TAL-2026-001">TAL-2026-001 (Moustapha Diop)</option>
-                </select>
+                {{ form.talibe_matricule(class="form-select") }}
+                {% for error in form.talibe_matricule.errors %}
+                    <span class="form-error">{{ error }}</span>
+                {% endfor %}
             </div>
 
             <!-- Date d'Évaluation -->
