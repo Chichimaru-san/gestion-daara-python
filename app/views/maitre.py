@@ -1,14 +1,14 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash
+from flask import Blueprint, flash, redirect, render_template, request, url_for
 
-from app.extension import db
-from app.models.maitre import Maitre
-from app.forms.maitre import MaitreForm
-from app.utils.csv_exporter import exporter_csv
 from app.exceptions import (
-    MaitreIntrouvableException,
     MaitreDejaExistantException,
+    MaitreIntrouvableException,
     SuppressionImpossibleException,
 )
+from app.extension import db
+from app.forms.maitre import MaitreForm
+from app.models.maitre import Maitre
+from app.utils.csv_exporter import exporter_csv
 
 bp_maitre = Blueprint('maitre', __name__, url_prefix='/maitres')
 
@@ -22,14 +22,22 @@ def _maitres_filtres(q: str):
             | Maitre.prenom.ilike(f'%{q}%')
             | Maitre.matricule.ilike(f'%{q}%')
         )
-    return query.order_by(Maitre.nom).all()
+    return query.order_by(Maitre.nom)
 
 
 @bp_maitre.route('/')
 def liste():
     q = request.args.get('q', '').strip()
     maitres = _maitres_filtres(q)
-    return render_template('maitres/liste.html', maitres=maitres, q=q)
+    page = request.args.get("page", 1, type=int)
+    pagination = maitres.paginate(page=page, per_page=5, error_out=False)
+    return render_template(
+        "maitres/liste.html",
+        maitres=pagination.items,
+        pagination=pagination,
+        q=request.args.get("mot", ""),
+    )
+
 
 
 @bp_maitre.route('/nouveau', methods=['GET', 'POST'])

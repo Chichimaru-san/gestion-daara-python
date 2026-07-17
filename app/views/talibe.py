@@ -12,7 +12,7 @@ from app.utils.csv_exporter import exporter_csv
 bp_talibe = Blueprint("talibe", __name__, url_prefix="/talibes")
 
 
-def _filtrer_requete():
+def _filtrer_talibes():
     q = Talibe.query
     mot = request.args.get("mot", "").strip()
     if mot:
@@ -25,12 +25,12 @@ def _filtrer_requete():
 @bp_talibe.route("/")
 def liste():
     page = request.args.get("page", 1, type=int)
-    pagination = _filtrer_requete().paginate(page=page, per_page=5, error_out=False)
+    pagination = _filtrer_talibes().paginate(page=page, per_page=5, error_out=False)
     return render_template(
         "talibes/liste.html",
         talibes=pagination.items,
         pagination=pagination,
-        q=request.args.get("mot", ""),
+        q=request.args.get("mot", "")
     )
 
 
@@ -39,7 +39,7 @@ def creer():
 
     form = TalibeForm()
 
-    form.code_classe.choices = [(c.code, c.libelle) for c in Classe.query.all()]
+    form.code_classe.choices =  [("", "-- Sélectionnez une classe --")] + [(c.code, c.libelle) for c in Classe.query.all()]
 
     if form.validate_on_submit():
         talibe = Talibe(
@@ -132,7 +132,7 @@ def exporter():
         "Classe"
     ]
     
-    talibes = _filtrer_requete().all()
+    talibes = _filtrer_talibes().all()
     
     lignes = []
     for t in talibes:

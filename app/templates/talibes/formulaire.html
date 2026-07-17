@@ -8,7 +8,7 @@
     {% else %}
       Nouveau
     {% endif %}
-    Talibe{% endblock %}
+    Talibe {% endblock %}
 
     {% block content %}
       <section class="glass-card">
@@ -17,18 +17,18 @@
           <p>Veuillez renseigner les champs ci-dessous.</p>
         </div>
 
-        <form action="" method="POST" class="modern-form">
+        <form action="" method="POST" class="modern-form" novalidate>
           {{ form.hidden_tag() }}
 
           <div class="form-grid">
             <!-- Matricule -->
             <div class="form-group">
-              {{ form.matricule.label }}
+              <label for="matricule">{{ form.matricule.label.text }} <span class="required">*</span></label>
               {% if talibe %}
                 {{ form.matricule(class="form-control", readonly=True) }}
               {% else %}
                 {{ form.matricule(class="form-control", placeholder="Ex: T001") }}
-              {j% endif %}
+              {% endif %}
               {% for error in form.matricule.errors %}
                 <small class="text-danger">{{ error }}</small>
               {% endfor %}
@@ -36,7 +36,7 @@
 
             <!-- Prénom -->
             <div class="form-group">
-              {{ form.prenom.label }}
+              <label for="prenom">{{ form.prenom.label.text }} <span class="required">*</span></label>
               {{ form.prenom(class="form-control", placeholder="Ex: Moustapha") }}
               {% for error in form.prenom.errors %}
                 <small class="text-danger">{{ error }}</small>
@@ -45,16 +45,16 @@
 
             <!-- Nom -->
             <div class="form-group">
-              {{ form.nom.label }}
+              <label for="nom">{{ form.nom.label.text }} <span class="required">*</span></label>
               {{ form.nom(class="form-control", placeholder="Ex: Diop") }}
               {% for error in form.nom.errors %}
-                <small class="text-danger>{{ error }}/small>
+                <small class="text-danger">{{ error }}</small>
               {% endfor %}
             </div>
 
             <!-- Date de naissance -->
             <div class="form-group">
-              {{ form.date_naissance.label }}
+              <label for="date_naissance">{{ form.date_naissance.label.text }} <span class="required">*</span></label>
               {{ form.date_naissance(class="form-control") }}
               {% for error in form.date_naissance.errors %}
                 <small class="text-danger">{{ error }}</small>
@@ -63,7 +63,7 @@
 
             <!-- Nom du tuteur -->
             <div class="form-group">
-              {{ form.nom_tuteur.label }}
+              <label for="nom_tuteur">{{ form.nom_tuteur.label.text }} <span class="required">*</span></label>
               {{ form.nom_tuteur(class="form-control", placeholder="Ex: Amadou Diop") }}
               {% for error in form.nom_tuteur.errors %}
                 <small class="text-danger">{{ error }}</small>
@@ -72,7 +72,7 @@
 
             <!-- Téléphone du tuteur -->
             <div class="form-group">
-              {{ form.telephone_tuteur.label }}
+              <label for="telephone_tuteur">{{ form.telephone_tuteur.label.text }} <span class="required">*</span></label>
               {{ form.telephone_tuteur(class="form-control", placeholder="Ex: 771234567") }}
               {% for error in form.telephone_tuteur.errors %}
                 <small class="text-danger">{{ error }}</small>
@@ -82,8 +82,11 @@
             <!-- Classe -->
 
             <div class="form-group full-width-mobile">
-              {{ form.code_classe.label }}
+              <label for="code_classe">{{ form.code_classe.label.text }} <span class="required">*</span></label>
               {{ form.code_classe(class="form-select") }}
+              {% for error in form.code_classe.errors %}
+                <small class="text-danger">{{ error }}</small>
+              {% endfor %}
             </div>
           </div>
 

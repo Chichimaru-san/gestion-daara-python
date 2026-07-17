@@ -1,59 +1,125 @@
-{% extends 'base.html' %}
-{% block title %}Liste des Maîtres{% endblock %}
-{% block heading %}Maîtres{% endblock %}
-{% block content %}
-<section class="glass-card">
-
-    <!-- action bar -->
-    <div class="action-bar">
-        <form method="GET" action="{{ url_for('maitre.liste') }}" class="search-box">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" name="q" value="{{ q }}" placeholder="Rechercher un maître (nom, matricule)...">
-        </form>
-
-        <div style="display:flex; gap:12px;">
-            {% if q %}
-            <a href="{{ url_for('maitre.liste') }}" class="btn btn-secondary">
-                <i class="fa-solid fa-rotate-left"></i> Réinitialiser
-            </a>
-            {% endif %}
-            <a href="{{ url_for('maitre.exporter', q=q) }}" class="btn btn-secondary">
-                <i class="fa-solid fa-file-csv"></i> Exporter CSV
-            </a>
-            <a href="{{ url_for('maitre.creer') }}" class="btn btn-primary">
-                <i class="fa-solid fa-plus"></i> Nouveau Maitre
-            </a>
-        </div>
-    </div>
-
-    <!-- liste -->
-    <div class="table-container">
-        <table class="modern-table">
-            <thead>
-                <tr>
-                    <th>Matricule</th>
-                    <th>Prenom</th>
-                    <th>Nom</th>
-                    <th>Telephone</th>
-                    <th style="width: 100px;">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-            {% for m in maitres %}
-                {% include 'maitres/_carte_maitre.html' %}
-            {% else %}
-                <tr>
-                    <td colspan="5" style="text-align:center; color: var(--text-muted); padding: 24px;">
-                        {% if q %}
-                            Aucun maître ne correspond à « {{ q }} ».
-                        {% else %}
-                            Aucun maître enregistré pour le moment.
-                        {% endif %}
-                    </td>
-                </tr>
-            {% endfor %}
-            </tbody>
-        </table>
-    </div>
-</section>
+{% extends 'base.html' %}
+
+{% block title %}Liste des Maîtres{% endblock %}
+
+{% block heading %}Maîtres{% endblock %}
+
+{% block content %}
+
+<section class="glass-card">
+
+
+
+    <!-- action bar -->
+
+    <div class="action-bar">
+
+        <form method="GET" action="{{ url_for('maitre.liste') }}" class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text" name="q" value="{{ q }}" placeholder="Rechercher un maître (nom, matricule)...">
+            <button type="submit" class="btn btn-primary">Rechercher</button>
+            
+        </form>
+
+
+
+        <div style="display: flex; gap: 12px;">
+
+            {% if q %}
+                <a href="{{ url_for('maitre.liste') }}" class="btn btn-secondary">
+                    <i class="fa-solid fa-rotate-left"></i>Réinitialiser
+                </a>
+            {% endif %}
+
+            <a href="{{ url_for('maitre.exporter', q=q) }}" class="btn btn-secondary">
+
+                <i class="fa-solid fa-file-csv"></i> Exporter
+
+            </a>
+
+            <a href="{{ url_for('maitre.creer') }}" class="btn btn-primary">
+
+                <i class="fa-solid fa-plus"></i> Nouveau Maitre
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- liste -->
+
+    <div class="table-container">
+
+        <table class="modern-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Matricule</th>
+
+                    <th>Prenom</th>
+
+                    <th>Nom</th>
+
+                    <th>Telephone</th>
+
+                    <th style="width: 100px;">Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for m in maitres %}
+
+                {% include 'maitres/_carte_maitre.html' %}
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="5" style="text-align:center; color: var(--text-muted); padding: 24px;">
+
+                        {% if q %}
+
+                            Aucun maître ne correspond à « {{ q }} ».
+
+                        {% else %}
+
+                            Aucun maître enregistré pour le moment.
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+        {% if pagination %}
+    <nav class="pagination">
+        <button class="btn" >
+            <a href="{{ url_for('maitre.liste',page=pagination.prev_num, mot=mot) }}"><i class="fa-solid fa-chevron-left"></i> </a>
+        </button>
+        Page {{ pagination.page }} / {{ pagination.pages }}
+        <button class="btn" >
+            <a href="{{ url_for('maitre.liste',page=pagination.next_num, mot=mot) }}">  <i class="fa-solid fa-chevron-right"></i></a>
+        </button>
+    </nav>
+    {% endif %}
+
+    </div>
+
+</section>
+
 {% endblock %}

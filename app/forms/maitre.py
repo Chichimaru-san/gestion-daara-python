@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, SubmitField
-from wtforms.validators import DataRequired, Length, Optional, Regexp
+from wtforms.validators import DataRequired, Length, Regexp
 
 
 class MaitreForm(FlaskForm):
@@ -21,8 +21,9 @@ class MaitreForm(FlaskForm):
     )
     telephone = StringField(
         'Téléphone',
-        validators=[Optional(),
+        validators=[DataRequired(), #chichimaru -optional
                     Length(max=20),
-                    Regexp(r'^[0-9+ ]*$', message="Téléphone invalide.")]
+                    Regexp(r'^7\d{8}$',  # chichimaru
+                    message="Téléphone invalide.")]
     )
     submit = SubmitField('Enregistrer')

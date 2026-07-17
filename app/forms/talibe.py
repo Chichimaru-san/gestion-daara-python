@@ -1,7 +1,9 @@
-from flask_wtf import FlaskForm
-from wtforms import StringField, SelectField, DateField, SubmitField, ValidationError
-from wtforms.validators import DataRequired, Length, Regexp
 from datetime import date
+
+from flask_wtf import FlaskForm
+from wtforms import DateField, SelectField, StringField, SubmitField, ValidationError
+from wtforms.validators import DataRequired, Length, Regexp
+
 
 class TalibeForm(FlaskForm):
     matricule = StringField(
@@ -27,7 +29,8 @@ class TalibeForm(FlaskForm):
     )
     date_naissance = DateField('Date (DD-MM-YYYY)',
                                format='%Y-%m-%d',
-                               validators=[DataRequired()])
+                               validators=[DataRequired(message="La date de naissance est obligatoire")],
+                               )
     
     nom_tuteur = StringField(
         "Nom du tuteur",
@@ -40,17 +43,18 @@ class TalibeForm(FlaskForm):
     telephone_tuteur = StringField(
         "Téléphone du tuteur",
         validators=[
-            DataRequired(),
+            DataRequired(message="Le numero du tuteur est obligatoire"),
             Regexp(
-                r"^\d{9}$",
-                message="Le numéro doit contenir exactement 9 chiffres."
+                r"^7\d{8}$",
+                message="téléphone invalide."
             )
         ]
     )
     
     code_classe = SelectField(
         "Classe",
-        validators=[DataRequired()]
+        validators=[DataRequired(message="La classe est obligatoire")],
+        coerce=str
     )
     
     
