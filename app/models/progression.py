@@ -16,4 +16,4 @@ class Progression(BaseModel):
     talibe_matricule = db.Column(db.String(50), db.ForeignKey('talibes.matricule'), nullable=False)
     
     # Lien objet
-    talibe = db.relationship("Talibe", back_populates="progressions")
+    talibes = db.relationship("Talibe", back_populates="progressions")
