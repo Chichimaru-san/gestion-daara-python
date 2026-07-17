@@ -14,7 +14,7 @@ from wtforms.validators import DataRequired, NumberRange, ValidationError
 
 def date_doit_etre_future(form, field):
     if field.data and field.data > date.today():
-        raise ValidationError("La date d'évaluation doit être dans le futur.")
+        raise ValidationError("La date d'évaluation ne peut pas être dans le futur.")
 
 class ProgressionForm(FlaskForm):
     talibe_matricule = SelectField('Talibé', validators=[DataRequired(message="Le talibe est obligatoire")])
