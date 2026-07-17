@@ -28,7 +28,7 @@
                 {{ form.matricule(class="form-control", readonly=True) }}
               {% else %}
                 {{ form.matricule(class="form-control", placeholder="Ex: T001") }}
-              {% endif %}
+              {j% endif %}
               {% for error in form.matricule.errors %}
                 <small class="text-danger">{{ error }}</small>
               {% endfor %}

@@ -14,15 +14,16 @@
 
     <!-- section kpi -->
 
-    <!-- KPI GRID -->
-    <!-- TODO: changer les donnees statics en donnees dynamique -->
+    <!-- KPI GRID -->    
     <section class="kpi-grid">
-      <div class="kpi-card">
+    <div class="kpi-card">
         <div class="kpi-left">
-          <div class="kpi-icon-wrapper"><i class="fa-solid fa-user-group"></i></div>
+          <div class="kpi-icon-wrapper">
+            <i class="fa-solid fa-chalkboard-user"></i>
+          </div>
           <div class="kpi-info">
-            <p>Talibés</p>
-            <h3>128</h3>
+            <p>Maîtres</p>
+            <h3>{{ total_maitres }}</h3>
             <span>Total enregistré</span>
           </div>
         </div>
@@ -33,8 +34,7 @@
           <div class="kpi-icon-wrapper"><i class="fa-solid fa-school"></i></div>
           <div class="kpi-info">
             <p>Classes</p>
-            <h3>8</h3>
-            <!--nbre-->
+            <h3>{{ total_classes }}</h3>
             <span>Total enregistré</span>
           </div>
         </div>
@@ -42,23 +42,23 @@
 
       <div class="kpi-card">
         <div class="kpi-left">
-          <div class="kpi-icon-wrapper">
-            <i class="fa-solid fa-chalkboard-user"></i>
-          </div>
+          <div class="kpi-icon-wrapper"><i class="fa-solid fa-user-group"></i></div>
           <div class="kpi-info">
-            <p>Maîtres</p>
-            <h3>12</h3>
+            <p>Talibés</p>
+            <h3>{{ total_talibes }}</h3>
             <span>Total enregistré</span>
           </div>
         </div>
       </div>
+
+     
 
       <div class="kpi-card">
         <div class="kpi-left">
           <div class="kpi-icon-wrapper"><i class="fa-solid fa-chart-line"></i></div>
           <div class="kpi-info">
             <p>Progressions</p>
-            <h3>420</h3>
+            <h3>{{ total_progressions }}</h3>
             <span>Total enregistré</span>
           </div>
         </div>
@@ -75,10 +75,7 @@
     </div>
 
     <section class="actions-grid">
-      <a href="{{ url_for('talibe.creer' )}}" class="action-card">
-        <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
-        <span>Nouveau Talibé</span>
-      </a>
+      
       <a href="#" class="action-card">
         <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
         <span>Nouvelle Classe</span>
@@ -86,6 +83,10 @@
       <a href="#" class="action-card">
         <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
         <span>Nouveau Maître</span>
+      </a>
+      <a href="{{ url_for('talibe.creer') }}" class="action-card">
+        <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
+        <span>Nouveau Talibé</span>
       </a>
       <a href="#" class="action-card">
         <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
