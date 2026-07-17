@@ -1,40 +1,59 @@
-{% extends 'base.html' %}
-
-{% block title %}Liste des Maîtres{% endblock %}
-{% block heading %}Maîtres{% endblock %}
-
-{% block content %}
-<section class="glass-card">
-    
-    <!-- action bar -->
-    <div class="action-bar">
-        <div class="search-box">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" placeholder="Rechercher un maître (nom, matricule)...">
-        </div>
-        <a href="#" class="btn btn-primary">
-            <i class="fa-solid fa-plus"></i> Nouveau Maître
-        </a>
-    </div>
-
-    <!-- liste -->
-    <div class="table-container">
-        <table class="modern-table">
-            <thead>
-                <tr>
-                    <th>Matricule</th>
-                    <th>Prénom</th>
-                    <th>Nom</th>
-                    <th>Téléphone</th>
-                    <th style="width: 100px;">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-            {% for m in maitres %}
-                {% include 'maitres/_carte_maitre.html' %}
-            {% endfor %}
-            </tbody>
-        </table>
-    </div>
-</section>
+{% extends 'base.html' %}
+{% block title %}Liste des Maîtres{% endblock %}
+{% block heading %}Maîtres{% endblock %}
+{% block content %}
+<section class="glass-card">
+
+    <!-- action bar -->
+    <div class="action-bar">
+        <form method="GET" action="{{ url_for('maitre.liste') }}" class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" name="q" value="{{ q }}" placeholder="Rechercher un maître (nom, matricule)...">
+        </form>
+
+        <div style="display:flex; gap:12px;">
+            {% if q %}
+            <a href="{{ url_for('maitre.liste') }}" class="btn btn-secondary">
+                <i class="fa-solid fa-rotate-left"></i> Réinitialiser
+            </a>
+            {% endif %}
+            <a href="{{ url_for('maitre.exporter', q=q) }}" class="btn btn-secondary">
+                <i class="fa-solid fa-file-csv"></i> Exporter CSV
+            </a>
+            <a href="{{ url_for('maitre.creer') }}" class="btn btn-primary">
+                <i class="fa-solid fa-plus"></i> Nouveau Maitre
+            </a>
+        </div>
+    </div>
+
+    <!-- liste -->
+    <div class="table-container">
+        <table class="modern-table">
+            <thead>
+                <tr>
+                    <th>Matricule</th>
+                    <th>Prenom</th>
+                    <th>Nom</th>
+                    <th>Telephone</th>
+                    <th style="width: 100px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for m in maitres %}
+                {% include 'maitres/_carte_maitre.html' %}
+            {% else %}
+                <tr>
+                    <td colspan="5" style="text-align:center; color: var(--text-muted); padding: 24px;">
+                        {% if q %}
+                            Aucun maître ne correspond à « {{ q }} ».
+                        {% else %}
+                            Aucun maître enregistré pour le moment.
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
 {% endblock %}

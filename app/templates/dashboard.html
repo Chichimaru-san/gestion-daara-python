@@ -75,12 +75,19 @@
     </div>
 
     <section class="actions-grid">
+<<<<<<< HEAD
       
+=======
+      <a href="#" class="action-card">
+        <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
+        <span>Nouveau Talibé</span>
+      </a>
+>>>>>>> origin/eunice
       <a href="#" class="action-card">
         <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
         <span>Nouvelle Classe</span>
       </a>
-      <a href="#" class="action-card">
+      <a href="{{ url_for('maitre.creer') }}" class="action-card">
         <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
         <span>Nouveau Maître</span>
       </a>
@@ -112,7 +119,7 @@
             <div class="module-desc">Gérer les talibes enregistrés</div>
           </div>
         </div>
-        <a href="{{ url_for('talibe.liste') }}" class="module-arrow">
+        <a href="#" class="module-arrow">
           <i class="fa-solid fa-arrow-right"></i>
         </a>
       </div>
@@ -138,7 +145,7 @@
             <div class="module-desc">Gérer les maîtres</div>
           </div>
         </div>
-        <a href="#" class="module-arrow"><i class="fa-solid fa-arrow-right"></i></a>
+        <a href="{{ url_for('maitre.liste') }}" class="module-arrow"><i class="fa-solid fa-arrow-right"></i></a>
       </div>
 
       <div class="module-card">

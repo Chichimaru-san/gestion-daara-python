@@ -6,7 +6,7 @@ from app import create_app
 
 load_dotenv()
 
-app = create_app(os.getenv("FLASK_CONFIG","dev"))
+app = create_app(os.getenv("FLASK_CONFIG","development"))
 
 if __name__ == "__main__":
     app.run()
