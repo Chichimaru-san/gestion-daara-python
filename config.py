@@ -10,7 +10,7 @@ class DevelopmentConfig(BaseConfig):
     password = quote_plus("admin@")
     SQLALCHEMY_DATABASE_URI = os.getenv(
         'DEV_DATABASE_URL',
-        f'postgresql+psycopg2://postgres:{password}@localhost:5432/db_daara_python'
+        f'postgresql+psycopg2://postgres:{password}@localhost:5432/daara_python'
     )
 
 class ProductionConfig(BaseConfig):

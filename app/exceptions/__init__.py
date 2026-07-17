@@ -18,3 +18,13 @@ class SuppressionImpossibleException(DaaraException):
     def __init__(self, message: str):
         super().__init__(message)
 
+
+class ProgressionIntrouvableException(DaaraException):
+    def __init__(self, id):
+        super().__init__(f"Aucune progression trouvée pour l'id : {id}")
+
+
+class ProgressionInvalideException(DaaraException):
+    def __init__(self, message: str):
+        super().__init__(message)
+

@@ -14,7 +14,16 @@ def create_app(nom_config="dev"):
     csrf.init_app(app)
     
     from app.views.main import bp_main
-    from app.views.talibe import bp_talibe
+    from app.views.progression import bp_progressions
     app.register_blueprint(bp_main)
-    app.register_blueprint(bp_talibe)
+    app.register_blueprint(bp_progressions)
+
+    # TODO (tes camarades) : décommenter une fois leurs blueprints remplis
+    # from app.views.talibe import bp_talibe
+    # from app.views.maitre import bp_maitre
+    # from app.views.classe import bp_classe
+    # app.register_blueprint(bp_talibe)
+    # app.register_blueprint(bp_maitre)
+    # app.register_blueprint(bp_classe)
+
     return app
