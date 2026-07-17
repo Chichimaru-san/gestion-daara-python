@@ -8,8 +8,8 @@
     <td>
         <!-- TODO: ajouter les liens de traitement avec p.id -->
         <div class="actions-cell">
-            <a href="#" class="action-btn edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
-            <a href="#" class="action-btn delete" title="Supprimer"><i class="fa-regular fa-trash-can"></i></a>
+            <a href="{{ url_for('progressions.modifier') }}" class="action-btn edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
+            <a href="{{ url_for('progressions.supprimer') }}" class="action-btn delete" title="Supprimer"><i class="fa-regular fa-trash-can"></i></a>
         </div>
     </td>
 </tr>

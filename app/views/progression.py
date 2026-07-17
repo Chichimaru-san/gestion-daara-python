@@ -1,9 +1,10 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash
+from flask import Blueprint, flash, redirect, render_template, request, url_for
+
+from app.exceptions import ProgressionIntrouvableException
 from app.extension import db
+from app.forms.progression import ProgressionForm
 from app.models.progression import Progression
 from app.models.talibe import Talibe
-from app.forms.progression import ProgressionForm
-from app.exceptions import ProgressionIntrouvableException
 from app.utils.csv_exporter import exporter_csv
 
 bp_progressions = Blueprint('progressions', __name__, url_prefix='/progressions')
@@ -41,7 +42,8 @@ def creer():
 @bp_progressions.route('/<int:id>/modifier', methods=['GET', 'POST'])
 def modifier(id):
     prog = db.session.get(Progression, id)
-    if not prog: raise ProgressionIntrouvableException(id)
+    if not prog:
+        raise ProgressionIntrouvableException(id)
 
     form = ProgressionForm(obj=prog)
     form.talibe_matricule.choices = [(t.matricule, f"{t.prenom} {t.nom}") for t in Talibe.query.all()]
@@ -56,7 +58,8 @@ def modifier(id):
 @bp_progressions.route('/<int:id>/supprimer', methods=['POST'])
 def supprimer(id):
     prog = db.session.get(Progression, id)
-    if not prog: raise ProgressionIntrouvableException(id)
+    if not prog: 
+        raise ProgressionIntrouvableException(id)
     db.session.delete(prog)
     db.session.commit()
     flash('Supprimé.', 'success')

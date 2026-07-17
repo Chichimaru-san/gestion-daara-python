@@ -1,5 +1,7 @@
 from app.extension import db
+
 from .base import BaseModel
+
 
 class Progression(BaseModel):
     __tablename__ = "progressions"
@@ -14,4 +16,4 @@ class Progression(BaseModel):
     talibe_matricule = db.Column(db.String(50), db.ForeignKey('talibes.matricule'), nullable=False)
     
     # Lien objet
-    talibe = db.relationship("Talibe", backref=db.backref("progressions", cascade="all, delete-orphan"))
+    talibe = db.relationship("Talibe", back_populates="progressions")
