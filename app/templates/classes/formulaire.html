@@ -18,7 +18,7 @@
         <div class="form-grid">
             <!-- Code Classe  -->
             <div class="form-group">
-                {{ form.code.label }} <span class="required">*</span>
+              <label for="code">{{ form.code.label.text }} <span class="required">*</span></label>
                 {% if classe %}
                     {{ form.code(class="form-control", readonly=True) }}
                 {% else %}
@@ -31,7 +31,7 @@
 
             <!-- Libellé -->
             <div class="form-group">
-                {{ form.libelle.label }} <span class="required">*</span>
+              <label for="libelle">{{ form.libelle.label.text }} <span class="required">*</span></label>
                 {{ form.libelle(class="form-control", placeholder="Ex: Al-Baqara") }}
                 {% for error in form.libelle.errors %}
                     <small class="text-danger">{{ error }}</small>
@@ -40,7 +40,7 @@
 
             <!-- Niveau -->
             <div class="form-group">
-                {{ form.niveau.label }}
+              <label for="niveau">{{ form.niveau.label.text }} <span class="required">*</span></label>
                 {{ form.niveau(class="form-control", placeholder="Ex: Débutant, Avancé") }}
                 {% for error in form.niveau.errors %}
                     <small class="text-danger">{{ error }}</small>
@@ -49,7 +49,7 @@
 
             <!-- Maître Matricule  -->
             <div class="form-group">
-                {{ form.maitre_matricule.label }} <span class="required">*</span>
+              <label for="maitre_matricule">{{ form.maitre_matricule.label.text }} <span class="required">*</span></label>
                 {{ form.maitre_matricule(class="form-select") }}
                 {% for error in form.maitre_matricule.errors %}
                     <small class="text-danger">{{ error }}</small>
