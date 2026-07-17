@@ -15,7 +15,7 @@
         <div class="form-grid">
             <!-- Talibé Matricule (FK) -->
             <div class="form-group">
-                <label for="talibe_matricule">Talibé <span class="required">*</span></label>
+              <label for="talibe_matricule">{{ form.talibe_matricule.label.text }} <span class="required">*</span></label>
                     {{ form.talibe_matricule(class="form-select") }}
                     {% for error in form.talibe_matricule.errors %}
                         <small class="text-danger">{{ error }}</small>
@@ -24,7 +24,7 @@
 
             <!-- Date d'Évaluation -->
             <div class="form-group">
-                <label for="date_evaluation">Date de l'Évaluation <span class="required">*</span></label>
+              <label for="date_evaluation">{{ form.date_evaluation.label.text }} <span class="required">*</span></label>
                 {{ form.date_evaluation(class="form-input", type="date") }}
                 {% for error in form.date_evaluation.errors %}
                     <small class="text-danger">{{ error }}</small>
@@ -33,7 +33,7 @@
 
             <!-- Sourate -->
             <div class="form-group">
-                <label for="sourate">Sourate <span class="required">*</span></label>
+              <label for="sourate">{{ form.sourate.label.text }} <span class="required">*</span></label>
                 {{ form.sourate(class="form-input", placeholder="Ex: Al-Baqara") }}
                 {% for error in form.sourate.errors %}
                     <small class="text-danger">{{ error }}</small>
@@ -42,7 +42,7 @@
 
             <!-- Nombre de versets -->
             <div class="form-group">
-                <label for="nombre_versets">Nombre de versets mémorisés <span class="required">*</span></label>
+              <label for="nombre_versets">{{ form.nombre_versets.label.text }} <span class="required">*</span></label>
                 {{ form.nombre_versets(class="form-input", placeholder="Ex: 5") }}
                 {% for error in form.nombre_versets.errors %}
                     <small class="text-danger">{{ error }}</small>
@@ -51,7 +51,7 @@
 
             <!-- Observations (Prend toute la largeur sur la grille) -->
             <div class="form-group form-input full-width-mobile" style="grid-column: span 2;">
-                <label for="observations">Observations</label>
+              <label for="observations">{{ form.observations.label.text }} <span class="required">*</span></label>
                 {{ form.observations(class="form-input", placeholder="Ex: Très bonne prononciation, à réviser légèrement") }}
             </div>
         </div>
