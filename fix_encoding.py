@@ -10,7 +10,7 @@ déjà en UTF-8 valide, et les réenregistre proprement en UTF-8.
 
 import pathlib
 
-RACINE = pathlib.Path("app")  # adapte si besoin (ex: pathlib.Path("."))
+RACINE = pathlib.Path("app")  
 EXTENSIONS = {".html", ".py", ".css"}
 
 corriges = []

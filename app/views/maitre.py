@@ -67,8 +67,6 @@ def modifier(matricule):
     form = MaitreForm(obj=maitre)
 
     if form.validate_on_submit():
-        # Le matricule reste en lecture seule : on ne le modifie jamais ici,
-        # même si le champ readonly a été bidouillé côté client.
         maitre.prenom = form.prenom.data
         maitre.nom = form.nom.data
         maitre.telephone = form.telephone.data
@@ -85,14 +83,6 @@ def supprimer(matricule):
     maitre = db.session.get(Maitre, matricule)
     if not maitre:
         raise MaitreIntrouvableException(matricule)
-
-    # Règle métier (section 11 du sujet) : suppression interdite si le maître
-    # encadre au moins une classe. À activer dès que la relation Classe existe :
-    #
-    # if maitre.classes:
-    #     raise SuppressionImpossibleException(
-    #         f"Impossible de supprimer {maitre.matricule} : il encadre encore des classes."
-    #     )
 
     db.session.delete(maitre)
     db.session.commit()
