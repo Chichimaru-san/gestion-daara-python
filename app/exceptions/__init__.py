@@ -1,8 +1,3 @@
-"""
-Hierarchie des exceptions metier de l'application Daara.
-Toutes les exceptions heritent de DaaraException (qui etend RuntimeError).
-Elles sont levees et capturees uniquement dans la couche views.
-"""
 
 
 class DaaraException(RuntimeError):

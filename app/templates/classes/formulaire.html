@@ -41,11 +41,11 @@
             <!-- Niveau -->
             <div class="form-group">
                 {{ form.niveau.label }}
-                {{ form.niveau(class="form-control", placeholder="Ex: Débutant, Avancé") }}
+                {{ form.niveau(class="form-select") }}
                 {% for error in form.niveau.errors %}
                     <small class="text-danger">{{ error }}</small>
                 {% endfor %}
-            </div>
+           </div>
 
             <!-- Maître Matricule  -->
             <div class="form-group">
