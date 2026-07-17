@@ -10,20 +10,16 @@
         <p>Renseignez le niveau de mémorisation atteint par le talibé.</p>
     </div>
 
-    <form action="{{ url_for('progressions.modifier', id=progression.id) if progression else url_for('progressions.creer') }}" method="POST" class="modern-form">
+    <form action="{{ url_for('progressions.modifier', id=progression.id) if progression else url_for('progressions.creer') }}" method="POST" class="modern-form" novalidate>
     {{ form.csrf_token }}
         <div class="form-grid">
             <!-- Talibé Matricule (FK) -->
             <div class="form-group">
                 <label for="talibe_matricule">Talibé <span class="required">*</span></label>
-                <select id="talibe_matricule" name="talibe_matricule" required>
-                    <option value="" disabled selected>Sélectionnez le talibé</option>
-                     {{ form.talibe_matricule(class="form-select") }}
+                    {{ form.talibe_matricule(class="form-select") }}
                     {% for error in form.talibe_matricule.errors %}
-                        <span class="form-error">{{ error }}</span>
+                        <small class="text-danger">{{ error }}</small>
                     {% endfor %}
-                    <option value="TAL-2026-001">TAL-2026-001 (Moustapha Diop)</option>
-                </select>
             </div>
 
             <!-- Date d'Évaluation -->
@@ -31,7 +27,7 @@
                 <label for="date_evaluation">Date de l'Évaluation <span class="required">*</span></label>
                 {{ form.date_evaluation(class="form-input", type="date") }}
                 {% for error in form.date_evaluation.errors %}
-                    <span class="form-error">{{ error }}</span>
+                    <small class="text-danger">{{ error }}</small>
                 {% endfor %}
             </div>
 
@@ -40,7 +36,7 @@
                 <label for="sourate">Sourate <span class="required">*</span></label>
                 {{ form.sourate(class="form-input", placeholder="Ex: Al-Baqara") }}
                 {% for error in form.sourate.errors %}
-                    <span class="form-error">{{ error }}</span>
+                    <small class="text-danger">{{ error }}</small>
                 {% endfor %}
             </div>
 
@@ -49,12 +45,12 @@
                 <label for="nombre_versets">Nombre de versets mémorisés <span class="required">*</span></label>
                 {{ form.nombre_versets(class="form-input", placeholder="Ex: 5") }}
                 {% for error in form.nombre_versets.errors %}
-                    <span class="form-error">{{ error }}</span>
+                    <small class="text-danger">{{ error }}</small>
                 {% endfor %}
             </div>
 
             <!-- Observations (Prend toute la largeur sur la grille) -->
-            <div class="form-group full-width-mobile" style="grid-column: span 2;">
+            <div class="form-group form-input full-width-mobile" style="grid-column: span 2;">
                 <label for="observations">Observations</label>
                 {{ form.observations(class="form-input", placeholder="Ex: Très bonne prononciation, à réviser légèrement") }}
             </div>

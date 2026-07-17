@@ -5,7 +5,7 @@
     <td>{{ t.date_naissance }}</td>
     <td>{{ t.nom_tuteur }}</td>
     <td>{{ t.telephone_tuteur }}</td>
-    <td><span class="badge-classe">{{ t.classe }}</span></td>
+    <td><span class="badge-classe">{{ t.classe.code }}</span></td>
     <td>
         <div class="actions-cell">
             <a href="{{ url_for('talibe.modifier', matricule=t.matricule) }}" class="action-btn edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>

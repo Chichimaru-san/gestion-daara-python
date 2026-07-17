@@ -11,56 +11,112 @@
 
     </div>
 
-    <form method="POST" class="modern-form" novalidate>
-        {{ form.hidden_tag() }}
+ <form action="{{ url_for('progressions.modifier', id=progression.id) if progression else url_for('progressions.creer') }}"
+      method="POST"
+      class="modern-form"
+      novalidate>
 
-        <div class="form-grid">
-            <!-- Matricule -->
-            <div class="form-group">
-                <label for="matricule">{{ form.matricule.label.text }} <span class="required">*</span></label>
-                {% if maitre %}
-                    {{ form.matricule(readonly=true, id="matricule") }}
-                {% else %}
-                    {{ form.matricule(placeholder="Ex: MTR-2026-001", id="matricule") }}
-                {% endif %}
-                {% for error in form.matricule.errors %}
-                    <span class="text-danger">{{ error }}</span>
-                {% endfor %}
-            </div>
+    {{ form.hidden_tag() }}
 
-            <!-- Prénom -->
-            <div class="form-group">
-              <label for="prenom">{{ form.prenom.label.text }} <span class="required">*</span></label>
-                {{ form.prenom(placeholder="Ex: Ahmadou", id="prenom") }}
-                {% for error in form.prenom.errors %}
-                    <span class="text-danger">{{ error }}</span>
-                {% endfor %}
-            </div>
+    <div class="form-grid">
 
-            <!-- Nom -->
-            <div class="form-group">
-              <label for="nom">{{ form.nom.label.text }} <span class="required">*</span></label>
-                {{ form.nom(placeholder="Ex: Cissé", id="nom") }}
-                {% for error in form.nom.errors %}
-                    <span class="text-danger">{{ error }}</span>
-                {% endfor %}
-            </div>
+        <!-- Talibé -->
+        <div class="form-group">
+            <label for="talibe_matricule">
+                {{ form.talibe_matricule.label.text }}
+                <span class="required">*</span>
+            </label>
 
-            <!-- Téléphone -->
-            <div class="form-group">
-              <label for="telephone">{{ form.telephone.label.text }} <span class="required">*</span></label>
-                {{ form.telephone(placeholder="Ex: 771234567", id="telephone") }}
-                {% for error in form.telephone.errors %}
-                    <span class="text-danger">{{ error }}</span>
-                {% endfor %}
-            </div>
+            {{ form.talibe_matricule(class="form-select", id="talibe_matricule") }}
+
+            {% for error in form.talibe_matricule.errors %}
+                <span class="text-danger">{{ error }}</span>
+            {% endfor %}
         </div>
 
-        <!-- Boutons d'action -->
-        <div class="form-actions">
-            <a href="{{ url_for('maitre.liste') }}" class="btn btn-secondary">Annuler</a>
-            {{ form.submit(class="btn btn-primary") }}
+
+        <!-- Date d'évaluation -->
+        <div class="form-group">
+            <label for="date_evaluation">
+                {{ form.date_evaluation.label.text }}
+                <span class="required">*</span>
+            </label>
+
+            {{ form.date_evaluation(class="form-control", id="date_evaluation") }}
+
+            {% for error in form.date_evaluation.errors %}
+                <span class="text-danger">{{ error }}</span>
+            {% endfor %}
         </div>
-    </form>
+
+
+        <!-- Sourate -->
+        <div class="form-group">
+            <label for="sourate">
+                {{ form.sourate.label.text }}
+                <span class="required">*</span>
+            </label>
+
+            {{ form.sourate(
+                class="form-control",
+                id="sourate",
+                placeholder="Ex: Al-Baqara"
+            ) }}
+
+            {% for error in form.sourate.errors %}
+                <span class="text-danger">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+
+        <!-- Nombre de versets -->
+        <div class="form-group">
+            <label for="nombre_versets">
+                {{ form.nombre_versets.label.text }}
+                <span class="required">*</span>
+            </label>
+
+            {{ form.nombre_versets(
+                class="form-control",
+                id="nombre_versets",
+                placeholder="Ex: 5"
+            ) }}
+
+            {% for error in form.nombre_versets.errors %}
+                <span class="text-danger">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+
+        <!-- Observations -->
+        <div class="form-group full-width-mobile" style="grid-column: span 2;">
+            <label for="observations">
+                {{ form.observations.label.text }}
+            </label>
+
+            {{ form.observations(
+                class="form-control",
+                id="observations",
+                placeholder="Ex: Très bonne prononciation, à réviser légèrement"
+            ) }}
+
+            {% for error in form.observations.errors %}
+                <span class="text-danger">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+    </div>
+
+
+    <!-- Boutons -->
+    <div class="form-actions">
+        <a href="{{ url_for('progressions.lister') }}" class="btn btn-secondary">
+            Annuler
+        </a>
+
+        {{ form.submit(class="btn btn-primary") }}
+    </div>
+
+</form>
 </section>
 {% endblock %}

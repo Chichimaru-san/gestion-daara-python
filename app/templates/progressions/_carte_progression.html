@@ -6,10 +6,13 @@
     <td>{{ p.date_evaluation }}</td>
     <td>{{ p.observations if p.observations else '-' }}</td>
     <td>
-        <!-- TODO: ajouter les liens de traitement avec p.id -->
         <div class="actions-cell">
-            <a href="{{ url_for('progressions.modifier') }}" class="action-btn edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
-            <a href="{{ url_for('progressions.supprimer') }}" class="action-btn delete" title="Supprimer"><i class="fa-regular fa-trash-can"></i></a>
-        </div>
+            <a href="{{ url_for('progressions.modifier', id=p.id) }}" class="action-btn edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
+            <form action="{{ url_for('progressions.supprimer', id=p.id) }}" method="POST" onsubmit="return confirm('Voulez-vous supprimer cette classe ?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="action-btn delete">
+                    <i class="fa-regular fa-trash-can"></i>
+                </button>
+            </form>        </div>
     </td>
 </tr>

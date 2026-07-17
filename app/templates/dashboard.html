@@ -14,7 +14,6 @@
 
     <!-- section kpi -->
 
-<<<<<<< HEAD
     <!-- KPI GRID -->    
     <section class="kpi-grid">
     <div class="kpi-card">
@@ -25,17 +24,6 @@
           <div class="kpi-info">
             <p>Maîtres</p>
             <h3>{{ total_maitres }}</h3>
-=======
-    <!-- KPI GRID -->
-    <!-- TODO: changer les donnees statics en donnees dynamique -->
-    <section class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-left">
-          <div class="kpi-icon-wrapper"><i class="fa-solid fa-user-group"></i></div>
-          <div class="kpi-info">
-            <p>Talibés</p>
-            <h3>128</h3>
->>>>>>> origin/Vyjin
             <span>Total enregistré</span>
           </div>
         </div>
@@ -46,12 +34,7 @@
           <div class="kpi-icon-wrapper"><i class="fa-solid fa-school"></i></div>
           <div class="kpi-info">
             <p>Classes</p>
-<<<<<<< HEAD
             <h3>{{ total_classes }}</h3>
-=======
-            <h3>8</h3>
-            <!--nbre-->
->>>>>>> origin/Vyjin
             <span>Total enregistré</span>
           </div>
         </div>
@@ -59,39 +42,23 @@
 
       <div class="kpi-card">
         <div class="kpi-left">
-<<<<<<< HEAD
           <div class="kpi-icon-wrapper"><i class="fa-solid fa-user-group"></i></div>
           <div class="kpi-info">
             <p>Talibés</p>
             <h3>{{ total_talibes }}</h3>
-=======
-          <div class="kpi-icon-wrapper">
-            <i class="fa-solid fa-chalkboard-user"></i>
-          </div>
-          <div class="kpi-info">
-            <p>Maîtres</p>
-            <h3>12</h3>
->>>>>>> origin/Vyjin
             <span>Total enregistré</span>
           </div>
         </div>
       </div>
 
-<<<<<<< HEAD
      
 
-=======
->>>>>>> origin/Vyjin
       <div class="kpi-card">
         <div class="kpi-left">
           <div class="kpi-icon-wrapper"><i class="fa-solid fa-chart-line"></i></div>
           <div class="kpi-info">
             <p>Progressions</p>
-<<<<<<< HEAD
             <h3>{{ total_progressions }}</h3>
-=======
-            <h3>420</h3>
->>>>>>> origin/Vyjin
             <span>Total enregistré</span>
           </div>
         </div>
@@ -99,7 +66,6 @@
     </section>
 
     <!-- section actions rapides -->
-    <!-- TODO: ajouter les liens vers les forms respectifs -->
     <div class="section-header">
       <div class="section-title">
         <i class="fa-solid fa-bolt"></i>
@@ -108,7 +74,6 @@
     </div>
 
     <section class="actions-grid">
-<<<<<<< HEAD
       
       
       <a href="{{ url_for('maitre.creer') }}" class="action-card">
@@ -120,31 +85,16 @@
         <span>Nouvelle Classe</span>
       </a>
       <a href="{{ url_for('talibe.creer') }}" class="action-card">
-=======
-      <a href="#" class="action-card">
->>>>>>> origin/Vyjin
         <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
         <span>Nouveau Talibé</span>
       </a>
       <a href="#" class="action-card">
         <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
-<<<<<<< HEAD
-=======
-        <span>Nouvelle Classe</span>
-      </a>
-      {# <a href="{{ url_for('maitre.creer') }}" class="action-card">
-        <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
-        <span>Nouveau Maître</span>
-      </a> #}
-      <a href="{{ url_for('progressions.creer') }}" class="action-card">
-        <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
->>>>>>> origin/Vyjin
         <span>Nouvelle Progression</span>
       </a>
     </section>
 
     <!-- section voir module -->
-    <!-- TODO: ajouter les liens vers les listes des modules respectifs -->
     <div class="section-header">
       <div class="section-title">
         <i class="fa-solid fa-book"></i>
@@ -187,11 +137,7 @@
             <div class="module-desc">Gérer les maîtres</div>
           </div>
         </div>
-<<<<<<< HEAD
-        <a href="{{ url_for('maitre.liste') }}" class="module-arrow"><i class="fa-solid fa-arrow-right"></i></a>
-=======
         {# -- <a href="{{ url_for('maitre.liste') }}" class="module-arrow"><i class="fa-solid fa-arrow-right"></i></a> #}
->>>>>>> origin/Vyjin
       </div>
 
       <div class="module-card">
@@ -206,8 +152,4 @@
       </div>
     </section>
 
-<<<<<<< HEAD
   {% endblock %}
-=======
-  {% endblock %}
->>>>>>> origin/Vyjin

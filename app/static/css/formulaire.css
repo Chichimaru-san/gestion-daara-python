@@ -106,3 +106,29 @@
     color: var(--text-muted);
     cursor: not-allowed;
 }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.full-width-mobile {
+    grid-column: span 2;
+}
+
+.form-group textarea {
+    width: 100%;
+    min-height: 120px;
+    resize: vertical;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.form-group textarea:focus {
+    outline: none;
+    border-color: #1c9078;
+}
