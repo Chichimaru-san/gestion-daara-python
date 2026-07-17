@@ -33,6 +33,10 @@ body {
 /* --- MAIN CONTENT --- */
 .main-content {
     margin-left: 260px;
+<<<<<<< HEAD
+=======
+    flex-top: 1;
+>>>>>>> origin/Vyjin
     width: calc(100% - 260px);
     padding: 30px 40px;
 }
@@ -328,19 +332,34 @@ body {
     color: var(--text-danger);
 }
 
+<<<<<<< HEAD
  /* flash-card */
 .flash-container {
     width: 100%;
     margin-bottom: 20px;
+=======
+// flash-card
+.flash-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+>>>>>>> origin/Vyjin
 }
 
 .flash-alert {
     display: flex;
     justify-content: space-between;
     align-items: center;
+<<<<<<< HEAD
 
     width: 100%;
 
+=======
+    position:absolute
+
+    min-width: 300px;
+>>>>>>> origin/Vyjin
     padding: 15px 20px;
     margin-bottom: 10px;
 

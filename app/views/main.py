@@ -5,6 +5,7 @@ bp_main = Blueprint('main', __name__)
 
 @bp_main.route('/')
 def dashboard():
+<<<<<<< HEAD
     from app.models.classe import Classe
     from app.models.maitre import Maitre
     from app.models.talibe import Talibe
@@ -16,4 +17,7 @@ def dashboard():
                            total_classes=total_classes,
                            total_maitres=total_maitres)
 
+=======
+    return render_template('dashboard.html')
+>>>>>>> origin/Vyjin
 

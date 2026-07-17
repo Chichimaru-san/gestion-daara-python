@@ -99,10 +99,13 @@
         grid-template-columns: 1fr;
         gap: 16px;
     }
+<<<<<<< HEAD
 }
 
 .form-group input[readonly] {
     background: rgba(0, 0, 0, 0.04);
     color: var(--text-muted);
     cursor: not-allowed;
+=======
+>>>>>>> origin/Vyjin
 }
