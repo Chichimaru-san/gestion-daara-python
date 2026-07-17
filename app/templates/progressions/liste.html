@@ -5,16 +5,27 @@
 
 {% block content %}
 <section class="glass-card">
-    
+
     <!-- action bar -->
     <div class="action-bar">
         <div class="search-box">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" placeholder="Rechercher par matricule ou sourate...">
+            <form action="{{ url_for('progressions.lister') }}" method="get" style="display:flex; gap:8px;">
+                <input type="search" name="mot" placeholder="Rechercher un talibé ou une sourate..." value="{{ mot }}">
+                <button type="submit" class="btn btn-primary">Rechercher</button>
+                {% if mot %}
+                    <a href="{{ url_for('progressions.lister') }}" class="btn btn-secondary">Réinitialiser</a>
+                {% endif %}
+            </form>
         </div>
-        <a href="{{ url_for('progressions.creer') }}" class="btn btn-primary">
-            <i class="fa-solid fa-plus"></i> Nouvelle Évaluation
-        </a>
+        <div style="display: flex; gap: 12px;">
+            <a href="{{ url_for('progressions.exporter', mot=mot) }}" class="btn btn-secondary">
+                <i class="fa-solid fa-download"></i> Exporter
+            </a>
+            <a href="{{ url_for('progressions.creer') }}" class="btn btn-primary">
+                <i class="fa-solid fa-plus"></i> Nouvelle Évaluation
+            </a>
+        </div>
     </div>
 
     <!-- liste -->
