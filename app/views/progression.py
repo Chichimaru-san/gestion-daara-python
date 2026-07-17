@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 
 from app.exceptions import ProgressionIntrouvableException
@@ -9,16 +11,29 @@ from app.utils.csv_exporter import exporter_csv
 
 bp_progressions = Blueprint('progressions', __name__, url_prefix='/progressions')
 
+
+def _filtrer_requete():
+    mot = request.args.get('mot', '').strip()
+    query = Progression.query
+
+    if mot:
+        query = query.join(Talibe).filter(
+            db.or_(
+                Progression.sourate.ilike(f'%{mot}%'),
+                Talibe.nom.ilike(f'%{mot}%'),
+                Talibe.prenom.ilike(f'%{mot}%')
+            )
+        )
+
+    return query.order_by(Progression.date_evaluation.desc())
+
+
 @bp_progressions.route('/')
 def lister():
-    talibe_id = request.args.get('talibe', '').strip()
-    query = Progression.query
-    if talibe_id:
-        query = query.filter_by(talibe_matricule=talibe_id)
-    
-    progressions = query.order_by(Progression.date_evaluation.desc()).all()
-    talibes = Talibe.query.all()
-    return render_template('progressions/liste.html', progressions=progressions, talibes=talibes, selected_talibe=talibe_id)
+    progressions = _filtrer_requete().all()
+    mot = request.args.get('mot', '').strip()
+    return render_template('progressions/liste.html', progressions=progressions, mot=mot)
+
 
 @bp_progressions.route('/nouveau', methods=['GET', 'POST'])
 def creer():
@@ -39,6 +54,7 @@ def creer():
         return redirect(url_for('progressions.lister'))
     return render_template('progressions/formulaire.html', form=form, progression=None)
 
+
 @bp_progressions.route('/<int:id>/modifier', methods=['GET', 'POST'])
 def modifier(id):
     prog = db.session.get(Progression, id)
@@ -55,20 +71,32 @@ def modifier(id):
         return redirect(url_for('progressions.lister'))
     return render_template('progressions/formulaire.html', form=form, progression=prog)
 
+
 @bp_progressions.route('/<int:id>/supprimer', methods=['POST'])
 def supprimer(id):
     prog = db.session.get(Progression, id)
-    if not prog: 
+    if not prog:
         raise ProgressionIntrouvableException(id)
     db.session.delete(prog)
     db.session.commit()
     flash('Supprimé.', 'success')
     return redirect(url_for('progressions.lister'))
 
+
 @bp_progressions.route('/exporter')
 def exporter():
-    # Logique simplifiée pour l'export CSV
-    progs = Progression.query.all()
-    entetes = ["Talibe", "Sourate", "Versets", "Date"]
-    lignes = [[p.talibe.nom, p.sourate, p.nombre_versets, p.date_evaluation] for p in progs]
-    return exporter_csv("progressions.csv", entetes, lignes)
+    entetes = ["Talibe", "Sourate", "Versets", "Date", "Observations"]
+
+    progs = _filtrer_requete().all()
+
+    lignes = []
+    for p in progs:
+        lignes.append([
+            f"{p.talibe.prenom} {p.talibe.nom}",
+            p.sourate,
+            p.nombre_versets,
+            p.date_evaluation.strftime("%d/%m/%Y"),
+            p.observations or ""
+        ])
+
+    return exporter_csv(f"progressions_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv", entetes, lignes)

@@ -5,32 +5,26 @@
 
 {% block content %}
 <section class="glass-card">
-    
+
     <!-- action bar -->
    <div class="action-bar">
         <!-- Bar de recherche -->
         <div class="search-box">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <form action="{{ url_for('progressions.lister')}}" method="get">
-                <input type="search" name="mot" placeholder="Rechercher par matricule ou sourate...">
+            <form action="{{ url_for('progressions.lister') }}" method="get" style="display:flex; gap:8px;">
+                <input type="search" name="mot" placeholder="Rechercher un talibé ou une sourate..." value="{{ mot }}">
                 <button type="submit" class="btn btn-primary">Rechercher</button>
+                {% if mot %}
+                    <a href="{{ url_for('progressions.lister') }}" class="btn btn-secondary">Réinitialiser</a>
+                {% endif %}
             </form>
         </div>
         <div style="display: flex; gap: 12px;">
-            <!-- Bouton réinitialiser -->
-              {% if q %}
-                <a href="{{ url_for('progressions.lister') }}" class="btn btn-secondary">
-                    <i class="fa-solid fa-rotate-left"></i>Réinitialiser
-                </a>
-            {% endif %}
-
-            <!-- Bouton Exporter discret -->
-            <a href="{{ url_for('progressions.exporter', mot=request.args.get('mot')) }}" class="btn btn-secondary">
-                <i class="fa-solid fa-file-csv"></i> Exporter
+            <a href="{{ url_for('progressions.exporter', mot=mot) }}" class="btn btn-secondary">
+                <i class="fa-solid fa-download"></i> Exporter
             </a>
-            <!-- Bouton creer -->
-            <a href="{{ url_for('progressions.creer')}}" class="btn btn-primary">
-                <i class="fa-solid fa-plus"></i> Nouvelle Progression
+            <a href="{{ url_for('progressions.creer') }}" class="btn btn-primary">
+                <i class="fa-solid fa-plus"></i> Nouvelle Évaluation
             </a>
         </div>
     </div>
