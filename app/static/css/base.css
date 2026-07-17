@@ -33,7 +33,6 @@ body {
 /* --- MAIN CONTENT --- */
 .main-content {
     margin-left: 260px;
-    flex-top: 1;
     width: calc(100% - 260px);
     padding: 30px 40px;
 }
@@ -329,7 +328,7 @@ body {
     color: var(--text-danger);
 }
 
-// flash-card
+ /* flash-card */
 .flash-container {
     position: fixed;
     top: 20px;
@@ -341,7 +340,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    position:absolute
+    position:absolute;
 
     min-width: 300px;
     padding: 15px 20px;

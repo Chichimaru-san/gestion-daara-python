@@ -12,12 +12,14 @@ def create_app(nom_config="dev"):
     migrate.init_app(app,db)
     csrf.init_app(app)
     
+    from app.views.classe import bp_classe
     from app.views.main import bp_main
     from app.views.maitre import bp_maitre
     from app.views.talibe import bp_talibe
 
     app.register_blueprint(bp_main)
     app.register_blueprint(bp_maitre)
+    app.register_blueprint(bp_classe)
     app.register_blueprint(bp_talibe)
     
     return app

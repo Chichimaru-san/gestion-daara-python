@@ -54,7 +54,6 @@ class TalibeForm(FlaskForm):
     code_classe = SelectField(
         "Classe",
         validators=[DataRequired(message="La classe est obligatoire")],
-        coerce=str
     )
     
     

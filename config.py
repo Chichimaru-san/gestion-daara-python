@@ -1,6 +1,7 @@
 import os
 from urllib.parse import quote_plus
 
+
 class BaseConfig:
     SECRET_KEY = os.getenv('SECRET_KEY', 'daara_hejg')
     SQLALCHEMY_TRACK_MODIFICATIONS = False

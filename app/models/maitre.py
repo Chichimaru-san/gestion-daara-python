@@ -10,11 +10,11 @@ class Maitre(BaseModel):
     nom = db.Column(db.String(100), nullable=False)
     telephone = db.Column(db.String(20))
 
-    """classes = db.relationship(
+    classes = db.relationship(
         "Classe",
         back_populates="maitre",
         lazy="select"
-    )"""
+    )
 
     def __repr__(self):
         return f"<Maitre {self.matricule} - {self.prenom} {self.nom}>"
