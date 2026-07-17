@@ -13,7 +13,7 @@ from app.utils.csv_exporter import exporter_csv
 bp_maitre = Blueprint('maitre', __name__, url_prefix='/maitres')
 
 
-def _maitres_filtres(q: str):
+def _filtrer_maitres(q: str):
     """Requête partagée par liste() et exporter() pour ne pas dupliquer le filtre."""
     query = Maitre.query
     if q:
@@ -30,7 +30,7 @@ def liste():
     page = request.args.get("page", 1, type=int)
     q = request.args.get("q", "").strip()
 
-    pagination = _maitres_filtres(q).paginate(
+    pagination = _filtrer_maitres(q).paginate(
         page=page,
         per_page=5,
         error_out=False
@@ -94,6 +94,10 @@ def supprimer(matricule):
     maitre = db.session.get(Maitre, matricule)
     if not maitre:
         raise MaitreIntrouvableException(matricule)
+    if maitre.classes:
+        raise SuppressionImpossibleException(
+            "Impossible de supprimer ce maître : il possède encore des classes."
+        )
 
     db.session.delete(maitre)
     db.session.commit()
@@ -105,7 +109,7 @@ def supprimer(matricule):
 def exporter():
     """Exporte la liste affichée (filtrée par q si présent, sinon complète)."""
     q = request.args.get('q', '').strip()
-    maitres = _maitres_filtres(q)
+    maitres = _filtrer_maitres(q)
 
     entetes = ['Matricule', 'Prenom', 'Nom', 'Telephone']
     lignes = [

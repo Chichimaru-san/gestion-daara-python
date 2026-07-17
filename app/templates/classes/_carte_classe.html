@@ -4,21 +4,14 @@
     <td>{{ c.niveau }}</td>
     <td><span class="badge-classe">{{ c.maitre_matricule }}</span></td>
     <td>
-<<<<<<< HEAD
-        <!-- TODO: ajouter les url vers supp et edit avec le code de la classe -->
         <div class="actions-cell">
-            <a href="#" class="action-btn edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
-            <a href="#" class="action-btn delete" title="Supprimer"><i class="fa-regular fa-trash-can"></i></a>
-=======
-        <div class="actions-cell">
-            <a href="{{ url_for('classes.modifier', code=c.code) }}" class="action-btn edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
-            <form action="{{ url_for('classes.supprimer', code=c.code) }}" method="POST" onsubmit="return confirm('Voulez-vous supprimer cette classe ?');">
+            <a href="{{ url_for('classe.modifier', code=c.code) }}" class="action-btn edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
+            <form action="{{ url_for('classe.supprimer', code=c.code) }}" method="POST" onsubmit="return confirm('Voulez-vous supprimer cette classe ?');">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <button type="submit" class="action-btn delete">
                     <i class="fa-regular fa-trash-can"></i>
                 </button>
             </form>
->>>>>>> origin/jean
         </div>
     </td>
 </tr>

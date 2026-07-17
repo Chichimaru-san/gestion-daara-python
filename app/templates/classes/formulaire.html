@@ -13,7 +13,7 @@
         <p>Veuillez renseigner les champs ci-dessous pour configurer la classe.</p>
     </div>
 
-    <form action="" method="POST" class="modern-form">
+    <form action="" method="POST" class="modern-form" novalidate>
         {{ form.hidden_tag() }}
         <div class="form-grid">
             <!-- Code Classe  -->
@@ -58,7 +58,7 @@
         </div>
 
         <div class="form-actions">
-            <a href="{{ url_for('classes.lister') }}" class="btn btn-secondary">Annuler</a>
+            <a href="{{ url_for('classe.lister') }}" class="btn btn-secondary">Annuler</a>
             {{ form.submit(class="btn btn-primary") }}
         </div>
     </form>

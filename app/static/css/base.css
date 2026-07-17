@@ -330,19 +330,17 @@ body {
 
  /* flash-card */
 .flash-container {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 9999;
+    width: 100%;
+    margin-bottom: 20px;
 }
 
 .flash-alert {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    position:absolute;
 
-    min-width: 300px;
+    width: 100%;
+
     padding: 15px 20px;
     margin-bottom: 10px;
 

@@ -1,14 +1,16 @@
 """
 Modele SQLAlchemy pour l'entite Classe (halqa).
 """
-from app.extension import db
-from app.models.base import BaseModel
 import enum
 
+from app.extension import db
+from app.models.base import BaseModel
+
+
 class NiveauClasse(enum.Enum):
-    DEBUTANT = "Débutant"
-    INTERMEDIAIRE = "Intermédiaire"
-    AVANCE = "Avancé"
+    DEBUTANT = "Debutant"
+    INTERMEDIAIRE = "Intermediaire"
+    AVANCE = "Avance"
 
 
 class Classe(BaseModel):

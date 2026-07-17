@@ -11,16 +11,21 @@
     <div class="action-bar">
     <div class="search-box">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <form action="{{ url_for('classes.lister') }}" method="get">
+        <form action="{{ url_for('classe.lister') }}" method="get">
             <input type="search" name="q" value="{{ q }}" placeholder="Rechercher une classe (code, libellé)...">
             <button type="submit" class="btn btn-primary">Rechercher</button>
         </form>
     </div>
     <div style="display: flex; gap: 12px;">
-        <a href="{{ url_for('classes.exporter', q=q) }}" class="btn btn-secondary">
-            <i class="fa-solid fa-download"></i> Exporter
+        {% if q %}
+                <a href="{{ url_for('maitre.liste') }}" class="btn btn-secondary">
+                    <i class="fa-solid fa-rotate-left"></i>Réinitialiser
+                </a>
+            {% endif %}
+        <a href="{{ url_for('classe.exporter', q=q) }}" class="btn btn-secondary">
+            <i class="fa-solid fa-file-csv"></i> Exporter
         </a>
-        <a href="{{ url_for('classes.creer') }}" class="btn btn-primary">
+        <a href="{{ url_for('classe.creer') }}" class="btn btn-primary">
             <i class="fa-solid fa-plus"></i> Nouvelle Classe
         </a>
     </div>
@@ -41,22 +46,47 @@
             <tbody>
             {% for c in classes %}
                 {% include 'classes/_carte_classe.html' %}
+             {% else %}
+
+                <tr>
+
+                    <td colspan="5" style="text-align:center; color: var(--text-muted); padding: 24px;">
+
+                        {% if q %}
+
+                            Aucun maître ne correspond à « {{ q }} ».
+
+                        {% else %}
+
+                            Aucun maître enregistré pour le moment.
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
             {% endfor %}
             </tbody>
         </table>
-         {% if pagination and pagination.pages > 1 %}
-            <nav class="pagination">
-                {% if pagination.has_prev %}
-                <a href="{{ url_for('classes.lister', page=pagination.prev_num, q=q) }}" class="btn">&laquo;</a>
-                {% endif %}
+         {% if pagination %}
+<nav class="pagination">
 
-                Page {{ pagination.page }} / {{ pagination.pages }}
+    <button class="btn" {% if not pagination.has_prev %}disabled{% endif %}>
+        <a href="{{ url_for('classe.lister', page=pagination.prev_num, q=q) }}">
+            <i class="fa-solid fa-chevron-left"></i>
+        </a>
+    </button>
 
-                {% if pagination.has_next %}
-                <a href="{{ url_for('classes.lister', page=pagination.next_num, q=q) }}" class="btn">&raquo;</a>
-                {% endif %}
-            </nav>
-        {% endif %}
+    Page {{ pagination.page }} / {{ pagination.pages }}
+
+    <button class="btn" {% if not pagination.has_next %}disabled{% endif %}>
+        <a href="{{ url_for('classe.lister', page=pagination.next_num, q=q) }}">
+            <i class="fa-solid fa-chevron-right"></i>
+        </a>
+    </button>
+
+</nav>
+{% endif %}
     </div>
 </section>
 {% endblock %}

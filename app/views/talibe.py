@@ -19,6 +19,7 @@ def _filtrer_talibes():
         q = q.filter(
             Talibe.nom.ilike(f"%{mot}%")
             | Talibe.prenom.ilike(f"%{mot}%")
+            | Talibe.matricule.ilike(f"%{mot}%")
         )
     return q.order_by(Talibe.classe_code.asc(), Talibe.nom.asc())
 
