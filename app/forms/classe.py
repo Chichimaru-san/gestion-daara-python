@@ -2,6 +2,8 @@ from flask_wtf import FlaskForm
 from wtforms import StringField, SelectField, SubmitField
 from wtforms.validators import DataRequired, Length, Optional
 
+from app.models.classe import NiveauClasse
+
 
 class ClasseForm(FlaskForm):
     code = StringField(
@@ -12,8 +14,12 @@ class ClasseForm(FlaskForm):
         "Libelle",
         validators=[DataRequired(message="Le libelle est obligatoire."), Length(max=100)],
     )
-    niveau = StringField("Niveau", validators=[Optional(), Length(max=100)])
 
+    niveau = SelectField(
+        "Niveau",
+        choices=[("", "-- Sélectionner un niveau --")] + [(n.value, n.value) for n in NiveauClasse],
+        validators=[Optional()],
+    )
     maitre_matricule = SelectField(
         "Maitre",
         validators=[DataRequired(message="Vous devez selectionner un maitre.")],

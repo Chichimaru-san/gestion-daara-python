@@ -27,22 +27,26 @@ def _charger_choix_maitres(form):
         for m in Maitre.query.order_by(Maitre.nom).all()
     ]
 
-
 def _filtrer(q):
     query = Classe.query
     if q:
         query = query.filter(
             Classe.libelle.ilike(f"%{q}%") | Classe.code.ilike(f"%{q}%")
         )
-    return query.order_by(Classe.code).all()
+    return query.order_by(Classe.code)
 
 
 @bp_classe.route("/")
 def lister():
     q = request.args.get("q", "").strip()
-    classes = _filtrer(q)
-    return render_template("classes/liste.html", classes=classes, q=q)
-
+    page = request.args.get("page", 1, type=int)
+    pagination = _filtrer(q).paginate(page=page, per_page=5, error_out=False)
+    return render_template(
+        "classes/liste.html",
+        classes=pagination.items,
+        pagination=pagination,
+        q=q,
+    )
 
 @bp_classe.route("/nouveau", methods=["GET", "POST"])
 def creer():
@@ -118,7 +122,7 @@ def supprimer(code):
 @bp_classe.route("/exporter")
 def exporter():
     q = request.args.get("q", "").strip()
-    classes = _filtrer(q)
+    classes = _filtrer(q).all()   # <-- .all() ajouté ici
 
     entetes = ["code", "libelle", "niveau", "maitre"]
     lignes = [

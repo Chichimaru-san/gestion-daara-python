@@ -4,6 +4,7 @@ from app.extension import csrf, db, migrate
 from config import config
 
 
+
 def create_app(nom_config="dev"):
     app = Flask(__name__)
     app.config.from_object(config.get(nom_config, config['development']))
