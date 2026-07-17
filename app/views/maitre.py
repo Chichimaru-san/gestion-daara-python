@@ -27,18 +27,21 @@ def _maitres_filtres(q: str):
 
 @bp_maitre.route('/')
 def liste():
-    q = request.args.get('q', '').strip()
-    maitres = _maitres_filtres(q)
     page = request.args.get("page", 1, type=int)
-    pagination = maitres.paginate(page=page, per_page=5, error_out=False)
+    q = request.args.get("q", "").strip()
+
+    pagination = _maitres_filtres(q).paginate(
+        page=page,
+        per_page=5,
+        error_out=False
+    )
+
     return render_template(
         "maitres/liste.html",
         maitres=pagination.items,
         pagination=pagination,
-        q=request.args.get("mot", ""),
+        q=q
     )
-
-
 
 @bp_maitre.route('/nouveau', methods=['GET', 'POST'])
 def creer():
