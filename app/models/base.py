@@ -1,11 +1,6 @@
-<<<<<<< HEAD
 from datetime import datetime, timezone
 
 from app import db
-=======
-from app import db
-from datetime import datetime, timezone
->>>>>>> origin/Vyjin
 
 
 class BaseModel(db.Model):
@@ -21,10 +16,6 @@ class BaseModel(db.Model):
 
 
     def __repr__(self):
-<<<<<<< HEAD
         return f"<{self.__class__.__name__}>"
 
     
-=======
-        return f"<{self.__class__.__name__} id={self.id}>"
->>>>>>> origin/Vyjin
