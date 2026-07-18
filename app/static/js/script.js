@@ -17,8 +17,4 @@ document.querySelectorAll(".close-flash").forEach(button => {
         button.parentElement.remove();
     });
 
-<<<<<<< HEAD
 });
-=======
-});
->>>>>>> origin/Vyjin

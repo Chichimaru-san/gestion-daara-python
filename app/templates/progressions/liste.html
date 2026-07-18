@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 
 {% block title %}Progressions{% endblock %}
-{% block heading %}Suivi des Progressions{% endblock %}
+{% block heading %}Progressions{% endblock %}
 
 {% block content %}
 <section class="glass-card">
@@ -14,14 +14,17 @@
             <form action="{{ url_for('progressions.lister') }}" method="get" style="display:flex; gap:8px;">
                 <input type="search" name="mot" placeholder="Rechercher un talibé ou une sourate..." value="{{ mot }}">
                 <button type="submit" class="btn btn-primary">Rechercher</button>
-                {% if mot %}
-                    <a href="{{ url_for('progressions.lister') }}" class="btn btn-secondary">Réinitialiser</a>
-                {% endif %}
+                
             </form>
         </div>
         <div style="display: flex; gap: 12px;">
-            <a href="{{ url_for('progressions.exporter', mot=mot) }}" class="btn btn-secondary">
-                <i class="fa-solid fa-download"></i> Exporter
+        {% if q %}
+                <a href="{{ url_for('progressions.lister') }}" class="btn btn-secondary">
+                    <i class="fa-solid fa-rotate-left"></i>Réinitialiser
+                </a>
+            {% endif %}
+            <a href="{{ url_for('progressions.exporter', mot=request.args.get('mot')) }}" class="btn btn-secondary">
+                <i class="fa-solid fa-file-csv"></i> Exporter
             </a>
             <a href="{{ url_for('progressions.creer') }}" class="btn btn-primary">
                 <i class="fa-solid fa-plus"></i> Nouvelle Évaluation
@@ -51,7 +54,7 @@
 
                 <tr>
 
-                    <td colspan="5" style="text-align:center; color: var(--text-muted); padding: 24px;">
+                    <td colspan="7" style="text-align:center; color: var(--text-muted); padding: 24px;">
 
                         {% if q %}
 
@@ -73,15 +76,13 @@
 <nav class="pagination">
 
     <button class="btn" {% if not pagination.has_prev %}disabled{% endif %}>
-        <a href="{{ url_for('classe.lister', page=pagination.prev_num, q=q) }}">
-            <i class="fa-solid fa-chevron-left"></i>
-        </a>
+        <a href="{{ url_for('progressions.lister', page=pagination.prev_num, mot=mot) }}"><i class="fa-solid fa-chevron-left"></i></a>
     </button>
 
     Page {{ pagination.page }} / {{ pagination.pages }}
 
     <button class="btn" {% if not pagination.has_next %}disabled{% endif %}>
-        <a href="{{ url_for('classe.lister', page=pagination.next_num, q=q) }}">
+        <a href="{{ url_for('progressions.lister', page=pagination.next_num, mot=mot) }}">
             <i class="fa-solid fa-chevron-right"></i>
         </a>
     </button>

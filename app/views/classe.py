@@ -127,7 +127,7 @@ def exporter():
 
     entetes = ["code", "libelle", "niveau", "maitre"]
     lignes = [
-        [c.code, c.libelle, c.niveau or "", f"{c.maitre.prenom} {c.maitre.nom}"]
+        [c.code, c.libelle, c.niveau, f"{c.maitre.prenom} {c.maitre.nom}"]
         for c in classes
     ]
     return exporter_csv("classes.csv", entetes, lignes)

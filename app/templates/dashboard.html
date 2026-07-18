@@ -80,7 +80,7 @@
         <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
         <span>Nouveau Maître</span>
       </a>
-       <a href="#" class="action-card">
+       <a href="{{ url_for('classe.creer') }}" class="action-card">
         <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
         <span>Nouvelle Classe</span>
       </a>
@@ -88,7 +88,7 @@
         <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
         <span>Nouveau Talibé</span>
       </a>
-      <a href="#" class="action-card">
+      <a href="{{ url_for('progressions.creer') }}" class="action-card">
         <div class="action-plus"><i class="fa-solid fa-plus"></i></div>
         <span>Nouvelle Progression</span>
       </a>
@@ -105,15 +105,15 @@
     <section class="modules-grid">
       <div class="module-card">
         <div class="module-top">
-          <div class="kpi-icon-wrapper"><i class="fa-solid fa-user-group"></i></div>
+          <div class="kpi-icon-wrapper">
+            <i class="fa-solid fa-chalkboard-user"></i>
+          </div>
           <div>
-            <div class="module-title">Talibes</div>
-            <div class="module-desc">Gérer les talibes enregistrés</div>
+            <div class="module-title">Maîtres</div>
+            <div class="module-desc">Gérer les maîtres</div>
           </div>
         </div>
-        <a href="#" class="module-arrow">
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
+        <a href="{{ url_for('maitre.liste') }}" class="module-arrow"><i class="fa-solid fa-arrow-right"></i></a>
       </div>
 
       <div class="module-card">
@@ -124,20 +124,20 @@
             <div class="module-desc">Gérer les classes</div>
           </div>
         </div>
-        <a href="#" class="module-arrow"><i class="fa-solid fa-arrow-right"></i></a>
+        <a href="{{ url_for('classe.lister') }}" class="module-arrow"><i class="fa-solid fa-arrow-right"></i></a>
       </div>
-
+ 
       <div class="module-card">
         <div class="module-top">
-          <div class="kpi-icon-wrapper">
-            <i class="fa-solid fa-chalkboard-user"></i>
-          </div>
+          <div class="kpi-icon-wrapper"><i class="fa-solid fa-user-group"></i></div>
           <div>
-            <div class="module-title">Maîtres</div>
-            <div class="module-desc">Gérer les maîtres</div>
+            <div class="module-title">Talibes</div>
+            <div class="module-desc">Gérer les talibes enregistrés</div>
           </div>
         </div>
-        {# -- <a href="{{ url_for('maitre.liste') }}" class="module-arrow"><i class="fa-solid fa-arrow-right"></i></a> #}
+        <a href="{{ url_for('talibe.liste') }}" class="module-arrow">
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
       </div>
 
       <div class="module-card">
@@ -148,7 +148,7 @@
             <div class="module-desc">Suivre les progressions des talibés</div>
           </div>
         </div>
-        <a href="#" class="module-arrow"><i class="fa-solid fa-arrow-right"></i></a>
+        <a href="{{ url_for('progressions.lister') }}" class="module-arrow"><i class="fa-solid fa-arrow-right"></i></a>
       </div>
     </section>
 
