@@ -1,0 +1,257 @@
+# 📚 Daara HEJG
+
+Application web de gestion d'un **Daara (école coranique)** développée avec **Python Flask**. Elle permet d'administrer les talibés, les maîtres, les classes ainsi que le suivi des progressions.
+
+---
+
+## ✨ Fonctionnalités
+
+### 👤 Gestion des Talibés
+- Ajouter un talibé
+- Modifier les informations
+- Supprimer un talibé
+- Rechercher un talibé
+- Pagination des résultats
+- Export CSV
+
+### 👨‍🏫 Gestion des Maîtres
+- Ajouter un maître
+- Modifier un maître
+- Supprimer un maître
+- Recherche
+- Export CSV
+
+### 🏫 Gestion des Classes
+- Ajouter une classe
+- Associer un maître responsable
+- Modifier une classe
+- Supprimer une classe
+- Liste des talibés par classe
+- Export CSV
+
+
+### 📖 Gestion des Progressions
+- Enregistrer les évaluations
+- Suivre la progression des talibés
+- Historique des progressions
+- Export CSV
+
+
+### 🔐 Sécurité
+- Protection CSRF avec Flask-WTF
+- Validation des formulaires
+- Gestion des erreurs
+
+---
+
+# 🛠️ Technologies utilisées
+
+- Python 3
+- Flask
+- Flask-SQLAlchemy
+- Flask-Migrate
+- Flask-WTF
+- PostgreSQL
+- Jinja2
+- HTML5
+- CSS3
+- JavaScript
+- Bootstrap
+- Font Awesome
+
+---
+
+# 📂 Structure du projet
+
+```
+Daara-HEJG/
+│
+├── app/
+│   ├── models/
+│   ├── routes/
+│   ├── forms/
+│   ├── templates/
+│   │   ├── talibes/
+│   │   ├── maitres/
+│   │   ├── classes/
+│   │   ├── progressions/
+│   │   └── base.html
+│   │
+│   ├── static/
+│   │   ├── css/
+│   │   ├── js/
+│   │   └── images/
+│   │
+│   ├── utils/
+│   └── __init__.py
+│
+├── migrations/
+├── config.py
+├── run.py
+├── requirements.txt
+└── README.md
+```
+
+---
+
+# ⚙️ Installation
+
+## 1. Cloner le dépôt
+
+```bash
+git clone https://github.com/votre-utilisateur/daara-hejg.git
+
+cd daara-hejg
+```
+
+---
+
+## 2. Créer un environnement virtuel
+
+Windows
+
+```bash
+python -m venv venv
+
+venv\Scripts\activate
+```
+
+Linux / macOS
+
+```bash
+python3 -m venv venv
+
+source venv/bin/activate
+```
+
+---
+
+## 3. Installer les dépendances
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## 4. Configurer PostgreSQL
+
+Créer une base de données :
+
+```sql
+CREATE DATABASE daara;
+```
+
+Configurer ensuite les variables de connexion dans `config.py` ou via les variables d'environnement.
+
+Exemple :
+
+```python
+SQLALCHEMY_DATABASE_URI = "postgresql://postgres:motdepasse@localhost/daara"
+```
+
+---
+
+## 5. Initialiser la base
+
+```bash
+flask db init
+flask db migrate -m "Initialisation"
+flask db upgrade
+```
+
+---
+
+## 6. Lancer l'application
+
+```bash
+flask run
+```
+
+ou
+
+```bash
+python run.py
+```
+
+Puis ouvrir :
+
+```
+http://127.0.0.1:5000
+```
+
+---
+
+# 📊 Base de données
+
+Le projet repose sur quatre entités principales :
+
+## Talibé
+
+- matricule
+- prénom
+- nom
+- date de naissance
+- nom du tuteur
+- téléphone du tuteur
+- classe
+
+---
+
+## Maître
+
+- matricule
+- prénom
+- nom
+- téléphone
+- adresse
+
+---
+
+## Classe
+
+- code
+- libellé
+- niveau
+- maître responsable
+
+---
+
+## Progression
+
+- id
+- sourate
+- nombre de versets
+- date d'évaluation
+- observations
+- talibé
+
+---
+
+# 📸 Captures d'écran
+
+Ajouter ici des captures de :
+
+- Tableau de bord
+- Liste des talibés
+- Formulaire d'ajout
+- Gestion des classes
+- Gestion des progressions
+
+---
+
+# 👥 Auteurs
+
+Développé avec **Python Flask**.
+
+| Membre  | Module responsable |
+|---------|--------------------|
+| Eunice  | Maitre             |
+| Jean    | Classe             |
+| Hashley | Talibe             |
+| Gessy   | Progression        |
+---
+
+# 📄 Licence
+
+Projet académique réalisé à des fins pédagogiques.
