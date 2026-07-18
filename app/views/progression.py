@@ -111,5 +111,5 @@ def exporter():
         )
 
     return exporter_csv(
-        f"progressions_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv", entetes, lignes
+        f"progressions_{datetime.now().strftime('%d/%m/%Y')}.csv", entetes, lignes
     )

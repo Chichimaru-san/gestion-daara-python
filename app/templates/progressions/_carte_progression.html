@@ -3,7 +3,7 @@
     <td><span class="badge-classe">{{ p.talibe_matricule }}</span></td>
     <td><strong>{{ p.sourate }}</strong></td>
     <td>{{ p.nombre_versets }} verset(s)</td>
-    <td>{{ p.date_evaluation }}</td>
+    <td>{{ p.date_evaluation.strftime('%d-%m-%Y') }}</td>
     <td>{{ p.observations if p.observations else '-' }}</td>
     <td>
         <div class="actions-cell">

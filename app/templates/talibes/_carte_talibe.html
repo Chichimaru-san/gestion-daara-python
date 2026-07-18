@@ -2,7 +2,7 @@
     <td>{{ t.matricule }}</td>
     <td>{{ t.prenom }}</td>
     <td>{{ t.nom }}</td>
-    <td>{{ t.date_naissance }}</td>
+    <td>{{ t.date_naissance.strftime('%d-%m-%Y') }}</td>
     <td>{{ t.nom_tuteur }}</td>
     <td>{{ t.telephone_tuteur }}</td>
     <td><span class="badge-classe">{{ t.classe.code }}</span></td>
